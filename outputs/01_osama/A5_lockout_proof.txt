@@ -1,0 +1,49 @@
+============================================================================
+A5 - Lockout proof: PROFILE HOMEWORKPF, FAILED_LOGIN_ATTEMPTS 3, PASSWORD_LOCK_TIME 1
+Throwaway user HW_TEST (dropped at the end); HOMEWORKU itself is not touched.
+============================================================================
+Test user HW_TEST created with PROFILE homeworkpf (password Test2026x).
+
+--- Wrong-password attempt 1 ---
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+Help: https://docs.oracle.com/error-help/db/ora-01017/
+SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+Help: https://docs.oracle.com/error-help/db/sp2-0751/
+--- Wrong-password attempt 2 ---
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+Help: https://docs.oracle.com/error-help/db/ora-01017/
+SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+Help: https://docs.oracle.com/error-help/db/sp2-0751/
+--- Wrong-password attempt 3 ---
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+Help: https://docs.oracle.com/error-help/db/ora-01017/
+SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+Help: https://docs.oracle.com/error-help/db/sp2-0751/
+--- Wrong-password attempt 4 ---
+ERROR:
+ORA-28000: The account is locked; login denied.
+Help: https://docs.oracle.com/error-help/db/ora-28000/
+SP2-0751: Unable to connect to Oracle.  Exiting SQL*Plus
+Help: https://docs.oracle.com/error-help/db/sp2-0751/
+
+--- Account status as SYSDBA after 3 failed logins ---
+
+USERNAME     PROFILE	  ACCOUNT_STATUS
+------------ ------------ ----------------
+HW_TEST      HOMEWORKPF   LOCKED(TIMED)
+
+--- Unlock as SYSDBA and verify ---
+
+User altered.
+
+
+USERNAME     ACCOUNT_STATUS
+------------ ----------------
+HW_TEST      OPEN
+
+
+User dropped.
+

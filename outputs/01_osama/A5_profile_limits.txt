@@ -1,0 +1,46 @@
+============================================================================
+A5 - Profile HOMEWORKPF and resource limits enforcement
+Run as SYSDBA on pluggable database FREEPDB1
+============================================================================
+[A5] Executed: CREATE PROFILE homeworkpf LIMIT PASSWORD_LIFE_TIME 30 PASSWORD_GRACE_TIME 0
+FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LOCK_TIME 1 IDLE_TIME 15 SESSIONS_PER_USER 2
+[A5] Profile HOMEWORKPF created.
+[A5] Executed: ALTER SYSTEM SET RESOURCE_LIMIT = TRUE SCOPE = BOTH;
+
+PL/SQL procedure successfully completed.
+
+
+A5 proof 1: all limits of HOMEWORKPF
+
+RESOURCE_NAME              LIMIT
+-------------------------- ----------------
+COMPOSITE_LIMIT            DEFAULT
+CONNECT_TIME               DEFAULT
+CPU_PER_CALL               DEFAULT
+CPU_PER_SESSION            DEFAULT
+FAILED_LOGIN_ATTEMPTS      3
+IDLE_TIME                  15
+INACTIVE_ACCOUNT_TIME      DEFAULT
+LOGICAL_READS_PER_CALL     DEFAULT
+LOGICAL_READS_PER_SESSION  DEFAULT
+PASSWORD_GRACE_TIME        0
+PASSWORD_LIFE_TIME         30
+PASSWORD_LOCK_TIME         1
+PASSWORD_REUSE_MAX         DEFAULT
+PASSWORD_REUSE_TIME        DEFAULT
+PASSWORD_ROLLOVER_TIME     DEFAULT
+PASSWORD_VERIFY_FUNCTION   DEFAULT
+PRIVATE_SGA                DEFAULT
+SESSIONS_PER_USER          2
+
+18 rows selected.
+
+
+A5 proof 2: RESOURCE_LIMIT parameter (TRUE = profile limits enforced)
+
+NAME                 VALUE
+-------------------- ----------
+resource_limit       TRUE
+
+1 row selected.
+

@@ -1,0 +1,81 @@
+============================================================================
+A10 - Constraints of schema HOMEWORKU
+============================================================================
+constraints by type
+
+CONSTRAINT_TYPE                    TOTAL
+---------------------------------- -----
+C - check / not null                  74
+P - primary key                       10
+R - foreign key                       15
+U - unique                             4
+
+4 rows selected.
+
+
+named constraints (PK_, UQ_, FK_, CK_)
+
+TABLE_NAME         CONS CONSTRAINT_NAME
+------------------ ---- ------------------------------
+ACCOUNT            C    CK_ACCOUNT_BALANCE
+ACCOUNT            C    CK_ACCOUNT_TYPE
+ACCOUNT            P    PK_ACCOUNT
+ACCOUNT            R    FK_ACCOUNT_BRANCH
+ACCOUNT            U    UQ_ACCOUNT_NUMBER
+BRANCH             P    PK_BRANCH
+BRANCH             U    UQ_BRANCH_CODE
+CARD               C    CK_CARD_CVV
+CARD               C    CK_CARD_NUMBER
+CARD               C    CK_CARD_STATUS
+CARD               C    CK_CARD_TYPE
+CARD               P    PK_CARD
+CARD               R    FK_CARD_ACCOUNT
+CARD               R    FK_CARD_CUSTOMER
+CARD               U    UQ_CARD_NUMBER
+CUSTOMER           P    PK_CUSTOMER
+CUSTOMER           U    UQ_CUSTOMER_EMAIL
+CUSTOMER_ACCOUNT   C    CK_CA_SHARE
+CUSTOMER_ACCOUNT   P    PK_CUSTOMER_ACCOUNT
+CUSTOMER_ACCOUNT   R    FK_CA_ACCOUNT
+CUSTOMER_ACCOUNT   R    FK_CA_CUSTOMER
+EMPLOYEE           P    PK_EMPLOYEE
+EMPLOYEE           R    FK_EMPLOYEE_BRANCH
+EXTERNAL_CUSTOMER  P    PK_EXT_CUSTOMER
+LOAN               C    CK_LOAN_AMOUNT
+LOAN               C    CK_LOAN_RATE
+LOAN               C    CK_LOAN_STATUS
+LOAN               C    CK_LOAN_TERM
+LOAN               P    PK_LOAN
+LOAN               R    FK_LOAN_CUSTOMER
+LOAN_PAYMENT       C    CK_LP_AMOUNT
+LOAN_PAYMENT       C    CK_LP_LATE_FEE
+LOAN_PAYMENT       C    CK_LP_REMAINING
+LOAN_PAYMENT       C    CK_LP_STATUS
+LOAN_PAYMENT       P    PK_LOAN_PAYMENT
+LOAN_PAYMENT       R    FK_LP_ACCOUNT
+LOAN_PAYMENT       R    FK_LP_CUSTOMER
+LOAN_PAYMENT       R    FK_LP_LOAN
+TRANSACTION        C    CK_TXN_ACCOUNTS
+TRANSACTION        C    CK_TXN_AMOUNT
+TRANSACTION        C    CK_TXN_TYPE
+TRANSACTION        P    PK_TRANSACTION
+TRANSACTION        R    FK_TXN_CARD
+TRANSACTION        R    FK_TXN_ECUST
+TRANSACTION        R    FK_TXN_EMPLOYEE
+TRANSACTION        R    FK_TXN_RECEIVER
+TRANSACTION        R    FK_TXN_SENDER
+
+47 rows selected.
+
+
+summary of named constraints
+
+CONS NAMED_CONSTRAINTS
+---- -----------------
+C                   18
+P                   10
+R                   15
+U                    4
+
+4 rows selected.
+

@@ -1,0 +1,44 @@
+============================================================================
+A10 - Tables of schema HOMEWORKU (run as HOMEWORKU)
+============================================================================
+
+TABLE_NAME           STATUS     COLUMNS_FOUND EXPECTED_COLUMNS
+-------------------- ---------- ------------- ----------------
+ACCOUNT              OK                     6                6
+BRANCH               OK                     4                4
+CARD                 OK                     9                9
+CUSTOMER             OK                     7                7
+CUSTOMER_ACCOUNT     OK                     3                3
+EMPLOYEE             OK                     5                5
+EXTERNAL_CUSTOMER    OK                     6                6
+LOAN                 OK                     7                7
+LOAN_PAYMENT         OK                    10               10
+TRANSACTION          OK                    10               10
+
+10 rows selected.
+
+
+summary
+
+EXPECTED_TABLES TABLES_FOUND
+--------------- ------------
+             10           10
+
+1 row selected.
+
+
+data dictionary comments (10 table comments + 67 column comments expected)
+
+TABLE_COMMENTS
+--------------
+            10
+
+1 row selected.
+
+
+COLUMN_COMMENTS
+---------------
+             67
+
+1 row selected.
+

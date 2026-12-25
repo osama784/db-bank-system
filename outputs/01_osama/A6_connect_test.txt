@@ -1,0 +1,30 @@
+============================================================================
+A6 - Connect test as HOMEWORKU (from inside the container: //localhost:1521/FREEPDB1)
+From Windows the same service is published on host port 1522: //localhost:1522/FREEPDB1
+============================================================================
+
+CONNECTED_USER	 SERVICE_NAME	SESSION_USER
+---------------- -------------- ----------------
+HOMEWORKU	 freepdb1	HOMEWORKU
+
+
+CONNECT_TEST
+--------------------------------------------------------------
+CONNECT homeworku/Homework2026@//localhost:1521/FREEPDB1 -> OK
+
+
+TABLE_NAME
+------------------------------------------------------------------------------------------------------------------------
+ACCOUNT
+BRANCH
+CARD
+CUSTOMER
+CUSTOMER_ACCOUNT
+EMPLOYEE
+EXTERNAL_CUSTOMER
+LOAN
+LOAN_PAYMENT
+TRANSACTION
+
+10 rows selected.
+

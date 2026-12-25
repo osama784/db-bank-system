@@ -1,0 +1,28 @@
+============================================================================
+A10 - Constraint behavior checks (fixture rows are inserted then rolled back)
+============================================================================
+--- negative tests (invalid rows must be rejected) ---
+(test 1: a BOGUS Transaction_Type violates CK_TXN_TYPE and also the dependent
+CK_TXN_ACCOUNTS shape check, so Oracle reports whichever CHECK it evaluates first)
+1. bad Transaction_Type (BOGUS)                    -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_TXN_ACCOUNTS) violated
+2. negative Account.Balance (-5)                   -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_ACCOUNT_BALANCE) violated
+3. bad Account_Type (CRYPTO)                       -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_ACCOUNT_TYPE) violated
+4. duplicate Account_Number (101 again)            -> PASS: rejected - ORA-00001: unique constraint (HOMEWORKU.UQ_ACCOUNT_NUMBER) violated on table HOMEWORKU.ACCOUNT columns (ACCOUNT_NUMBER)
+5. TRANSFER sender = receiver                      -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_TXN_ACCOUNTS) violated
+6. DEPOSIT with a sender account                   -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_TXN_ACCOUNTS) violated
+7. WITHDRAWAL without sender account               -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_TXN_ACCOUNTS) violated
+8. TRANSACTION.Amount = 0                          -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_TXN_AMOUNT) violated
+9. FK delete: branch referenced by account         -> PASS: rejected - ORA-02292: integrity constraint (HOMEWORKU.FK_ACCOUNT_BRANCH) violated - child record found
+10. CARD number not 16 digits (REGEXP)             -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_CARD_NUMBER) violated
+11. CARD CVV not 3 digits (REGEXP)                 -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_CARD_CVV) violated
+12. Ownership_Share = 0 (must be > 0)              -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_CA_SHARE) violated
+13. bad Loan Approval_Status (MAYBE)               -> PASS: rejected - ORA-02290: check constraint (HOMEWORKU.CK_LOAN_STATUS) violated
+--- positive tests (valid rows must be accepted) ---
+14. valid DEPOSIT row                              -> PASS: accepted (rolled back)
+15. valid TRANSFER row (101 -> 102)                -> PASS: accepted (rolled back)
+16. valid CARD row (16-digit number)               -> PASS: accepted (rolled back)
+---
+RESULT: ALL TESTS PASSED (fixture rolled back, schema unchanged)
+
+PL/SQL procedure successfully completed.
+

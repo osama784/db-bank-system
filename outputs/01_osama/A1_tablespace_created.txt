@@ -1,0 +1,41 @@
+============================================================================
+A1 - Tablespace HOMEWORKTS (1000 MB, 3 datafiles, autoextend 10M / max 2000M)
+Run as SYSDBA on pluggable database FREEPDB1
+============================================================================
+[A1] Executed: CREATE SMALLFILE TABLESPACE homeworkts DATAFILE
+/opt/oracle/oradata/FREE/FREEPDB1/homeworkts01.dbf  SIZE 400M AUTOEXTEND ON NEXT 10M MAXSIZE 2000M
+/opt/oracle/oradata/FREE/FREEPDB1/homeworkts02.dbf  SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 2000M
+/opt/oracle/oradata/FREE/FREEPDB1/homeworkts03.dbf  SIZE 300M AUTOEXTEND ON NEXT 10M MAXSIZE 2000M
+[A1] Tablespace HOMEWORKTS created (400M + 300M + 300M = 1000 MB).
+
+PL/SQL procedure successfully completed.
+
+
+A1 proof 1: DBA_DATA_FILES for HOMEWORKTS (size, autoextend, next, max)
+
+FILE_NAME                                                  SIZE_MB AUT   NEXT_MB    MAX_MB
+-------------------------------------------------------- --------- --- --------- ---------
+/opt/oracle/oradata/FREE/FREEPDB1/homeworkts01.dbf          400.00 YES     10.00   2000.00
+/opt/oracle/oradata/FREE/FREEPDB1/homeworkts02.dbf          300.00 YES     10.00   2000.00
+/opt/oracle/oradata/FREE/FREEPDB1/homeworkts03.dbf          300.00 YES     10.00   2000.00
+
+3 rows selected.
+
+
+A1 proof 2: total initial size = 1000 MB, 3 datafiles, all autoextend
+
+DATAFILE_COUNT TOTAL_SIZE_MB ALL NEXT_MB_EACH MAX_MB_EACH
+-------------- ------------- --- ------------ -----------
+             3          1000 YES           10        2000
+
+1 row selected.
+
+
+A1 proof 3: DBA_TABLESPACES for HOMEWORKTS
+
+TABLESPACE_NAME                CONTENTS              STATUS    BLOCK_SIZE LOGGING   EXTENT_MAN ALLOCATIO SEGMEN
+------------------------------ --------------------- --------- ---------- --------- ---------- --------- ------
+HOMEWORKTS                     PERMANENT             ONLINE          8192 LOGGING   LOCAL      SYSTEM    AUTO
+
+1 row selected.
+

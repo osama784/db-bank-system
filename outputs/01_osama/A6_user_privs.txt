@@ -1,0 +1,23 @@
+============================================================================
+A6 - System privileges of HOMEWORKU (only CREATE SESSION, CREATE TABLE, CREATE SEQUENCE)
+============================================================================
+System privileges granted directly to HOMEWORKU
+
+PRIVILEGE              ADMIN_OP
+---------------------- --------
+CREATE SEQUENCE        NO
+CREATE SESSION         NO
+CREATE TABLE           NO
+
+3 rows selected.
+
+
+Roles granted to HOMEWORKU (expected: none at this step)
+
+no rows selected
+
+
+Direct object privileges of HOMEWORKU (expected: none at this step)
+
+no rows selected
+

@@ -36,8 +36,8 @@ report/               final Arabic report (DOCX + PDF + assets)
 
 ## Environment
 
-- Oracle Database Free 23ai running in **Docker** (image/tag and `docker run` command recorded in `sql/00_INSTALL_RUNBOOK.md` once Step 1 is done).
-- Main schema user: `homeworku` (project convention password `Homework2026`), default tablespace `homeworkts`, temporary tablespace `homeworktemp` (database default), profile `homeworkpf`.
+- Oracle Database 23ai Free (23.9) running in **Docker**: image `gvenzl/oracle-free:23.9-slim`, container `oracle-bank`, volume `oracle-bank-data`, PDB/service `FREEPDB1`, host port `1522` → container `1521`. Full `docker run` command and rebuild steps: `sql/00_INSTALL_RUNBOOK.md`.
+- Main schema user: `homeworku` (project convention password `Homework2026`), default tablespace `homeworkts`, temporary tablespace `homeworktemp` (database default), profile `homeworkpf`, direct system privileges `CREATE SESSION, CREATE TABLE, CREATE SEQUENCE` (the third is required by Oracle for `IDENTITY` columns).
 - Seed data is English ASCII; the final report is Arabic.
 
 ## Status
@@ -45,8 +45,8 @@ report/               final Arabic report (DOCX + PDF + assets)
 | Step | Owner | Gate | Status |
 |---|---|---|---|
 | 0 | Osama | Planning & division | ✅ Done |
-| 1 | Osama | G1 — environment + schema | ⏳ Next |
-| 2 | Muhammad | G2 — seed + security + backups | ⏳ Waiting |
+| 1 | Osama | G1 — environment + schema | ✅ Done (2026-12-25) — see `handoff/01-osama-DONE.md` |
+| 2 | Muhammad | G2 — seed + security + backups | ⏳ Next |
 | 3 | Alaa | G3 — accounts PL/SQL + deadlock | ⏳ Waiting |
 | 4 | Yassin | G4 — loans PL/SQL + risk report | ⏳ Waiting |
 | 5 | Amjad | G5 — audit + tuning + monitoring | ⏳ Waiting |
@@ -54,4 +54,4 @@ report/               final Arabic report (DOCX + PDF + assets)
 
 ## How to run
 
-See `sql/00_INSTALL_RUNBOOK.md` (created in Step 1) and each member's handoff note in `handoff/`.
+See `sql/00_INSTALL_RUNBOOK.md` (Docker run command, connect strings, exact rebuild order) and each member's handoff note in `handoff/`.

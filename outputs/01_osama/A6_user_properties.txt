@@ -1,0 +1,23 @@
+============================================================================
+A6 - User HOMEWORKU (created / reset and verified)
+Run as SYSDBA on pluggable database FREEPDB1
+============================================================================
+[A6] Executed: CREATE USER homeworku IDENTIFIED BY Homework2026
+DEFAULT TABLESPACE homeworkts TEMPORARY TABLESPACE homeworktemp
+QUOTA 100M ON homeworkts PROFILE homeworkpf ACCOUNT UNLOCK;
+[A6] User HOMEWORKU created.
+[A6] Executed: GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE TO homeworku;
+[A6] Note: CREATE SEQUENCE is required by Oracle to create IDENTITY columns (internal sequence).
+[A6] Done - these are the only system privileges granted directly to HOMEWORKU.
+
+PL/SQL procedure successfully completed.
+
+
+A6 proof 1: DBA_USERS (default ts, temp ts, profile, status)
+
+USERNAME     DEFAULT_TABLESPACE TEMPORARY_TABLESPACE PROFILE        ACCOUNT_STATUS
+------------ ------------------ -------------------- -------------- ----------------
+HOMEWORKU    HOMEWORKTS         HOMEWORKTEMP         HOMEWORKPF     OPEN
+
+1 row selected.
+
