@@ -1,6 +1,6 @@
 # System Management Bank — Databases 2 Practical Assignment (2026–2027)
 
-**Arab International University** — Faculty of Informatics Engineering — Software Engineering & Information Systems Dept.
+**Damascus University** (جامعة دمشق) — Faculty of Information Technology Engineering (كلية الهندسة المعلوماتية) — Software Engineering & Information Systems Dept. (قسم هندسة البرمجيات ونظم المعلومات)
 Course: Databases 2 — Practical Assignment (`وظيفة عملي قواعد المعطيات 2`)
 Supervisor: المهندسة رنيم قطيط
 
