@@ -1,0 +1,21 @@
+# Oracle backup / export artifacts (keep backups out of git)
+*.dmp
+*.bkp
+*.arc
+*.ctl.bak
+/backup/
+/oradata/
+
+# Local secrets / environment files
+.env
+*.secret
+*password*.txt
+!sql/**/README*.md
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
