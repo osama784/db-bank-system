@@ -109,7 +109,12 @@ BEGIN
 END;
 /
 
-GRANT CREATE SESSION, CREATE INDEX TO homework_role;
+-- NOTE (verified on Oracle 23ai): CREATE INDEX is NOT a valid Oracle system
+-- privilege (attempting GRANT CREATE INDEX raises ORA-00990: missing or invalid
+-- privilege). A schema owner automatically holds the right to create indexes
+-- on its own tables; only CREATE ANY INDEX exists (for other schemas), which
+-- we intentionally do NOT grant to preserve least privilege.
+GRANT CREATE SESSION TO homework_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON homework_other.branch_targets TO homework_role;
 GRANT homework_role TO homeworku;
 

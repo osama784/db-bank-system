@@ -61,7 +61,7 @@ PROMPT [POS-2c] Verify branch_targets restored to 3 rows after DELETE
 SELECT COUNT(*) AS row_count FROM homework_other.branch_targets;
 
 PROMPT
-PROMPT [POS-3] CREATE INDEX on own table ACCOUNT via HOMEWORK_ROLE, then DROP
+PROMPT [POS-3] CREATE INDEX on own table ACCOUNT (schema owner privilege), then DROP
 CREATE INDEX ix_role_proof ON account (Account_Type);
 
 SELECT index_name, table_name, status
@@ -104,7 +104,7 @@ ALTER TABLE homework_other.branch_targets ADD (x NUMBER);
 
 PROMPT
 PROMPT [NEG-6] CREATE INDEX on another schema table homework_other.branch_targets
-PROMPT         Expected error: ORA-01031 insufficient privileges
+PROMPT         Expected error: ORA-41900 (23ai) / ORA-01031 (older releases)
 CREATE INDEX ix_bad ON homework_other.branch_targets (Branch_ID);
 
 PROMPT

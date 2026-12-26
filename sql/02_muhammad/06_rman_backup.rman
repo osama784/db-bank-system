@@ -17,6 +17,9 @@
 #               NOTE: CONFIGURE CONTROLFILE AUTOBACKUP ON is CDB-level; if
 #               RMAN raises RMAN-01009/ORA-65040 connected to a PDB, run that
 #               one CONFIGURE line connected to the CDB root (rman target /).
+#               IMAGE LIMITATION: gvenzl/oracle-free:23.9-slim strips the rman
+#               binary from $ORACLE_HOME/bin. Execute this script on the full
+#               gvenzl/oracle-free:23.9 image or a full Oracle install.
 # ============================================================================
 
 CONFIGURE CONTROLFILE AUTOBACKUP ON;

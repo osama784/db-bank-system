@@ -8,14 +8,25 @@ REM Run from    : Repo root on Windows host (Docker container oracle-bank up)
 REM Prereq      : 06_backup_precheck.sql executed as SYSDBA (creates
 REM               DIRECTORY HOMEWORK_BACKUP_DIR -> /opt/oracle/backup/homeworku)
 REM Output      : outputs\02_muhammad\A9_datapump_export.log
-REM Note        : Backup .dmp files stay inside /opt/oracle/backup/homeworku
+REM Note        : Runs as SYSTEM (not HOMEWORKU) because HOMEWORKU's profile
+REM               HOMEWORKPF enforces SESSIONS_PER_USER = 2 (task A5), while
+REM               Data Pump opens 3 concurrent sessions (client + DM00 + DW00)
+REM               and fails with ORA-02391 if invoked as HOMEWORKU directly.
+REM               Backup .dmp files stay inside /opt/oracle/backup/homeworku
 REM               (outside git). REUSE_DUMPFILES=YES makes re-runs safe.
+REM               Set SYS_PASSWORD env var before running, e.g.:
+REM                 set SYS_PASSWORD=<password>
 REM ===========================================================================
 
 setlocal
 set "CONTAINER=oracle-bank"
 set "BACKUP_DIR=/opt/oracle/backup/homeworku"
 set "LOG_FILE=A9_datapump_export.log"
+
+if "%SYS_PASSWORD%"=="" (
+    echo [ERROR] Please set SYS_PASSWORD environment variable first.
+    exit /b 1
+)
 
 echo [A9] Ensuring backup folder exists inside container %CONTAINER%...
 docker exec -u oracle %CONTAINER% mkdir -p %BACKUP_DIR%
@@ -24,8 +35,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [A9] Running Data Pump schema export for HOMEWORKU...
-docker exec -u oracle %CONTAINER% expdp homeworku/Homework2026@//localhost:1521/FREEPDB1 ^
+echo [A9] Running Data Pump schema export for HOMEWORKU (as SYSTEM)...
+docker exec -u oracle %CONTAINER% expdp system/%SYS_PASSWORD%@//localhost:1521/FREEPDB1 ^
     SCHEMAS=HOMEWORKU ^
     DIRECTORY=HOMEWORK_BACKUP_DIR ^
     DUMPFILE=homeworku_%%U.dmp ^
