@@ -6,10 +6,12 @@ A9 Precheck 2 - HOMEWORKU Segments by Tablespace and Directory Object
 
 SEGMENT_TYPE       TABLESPACE_NAME                SEGMENT_COUNT    SIZE_MB
 ------------------ ------------------------------ ------------- ----------
-INDEX              HOMEWORKTS                                14        .88
-TABLE              HOMEWORKTS                                10        .63
+INDEX              HOMEWORKTS                                17       1.06
+LOBINDEX           HOMEWORKTS                                 2        .13
+LOBSEGMENT         HOMEWORKTS                                 2         .5
+TABLE              HOMEWORKTS                                11        .69
 
-2 rows selected.
+4 rows selected.
 
 
 [2] Count of HOMEWORKU segments outside HOMEWORKTS (expected: 0)

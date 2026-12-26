@@ -4,6 +4,8 @@
 -- Task        : B10 overdue-loan risk report + covering index
 -- Run as      : homeworku
 -- Prereq      : clean seed; run BEFORE loan tests and BEFORE Amjad B9 index
+-- Rerun       : safe - drops IX_LP_OVERDUE_COVER first (if present) so the
+--               baseline plan is captured without it
 -- Output      : /work/outputs/04_yassin/B10_*.txt
 -- ============================================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED

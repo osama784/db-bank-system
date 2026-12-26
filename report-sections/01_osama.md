@@ -338,12 +338,17 @@ SELECT owner, table_name, privilege FROM dba_tab_privs WHERE grantee = 'HOMEWORK
 **المخرجات:**
 - `outputs/01_osama/A6_user_properties.txt`: `HOMEWORKU — DEFAULT_TABLESPACE = HOMEWORKTS — TEMPORARY_TABLESPACE = HOMEWORKTEMP — PROFILE = HOMEWORKPF — ACCOUNT_STATUS = OPEN`.
 - `outputs/01_osama/A6_user_quota.txt`: `HOMEWORKTS — BYTES = 0 — MAX_BYTES = 104857600 (100.00 MB) — MAX_BLOCKS = 12800`.
-- `outputs/01_osama/A6_user_privs.txt`: صلاحيات النظام ثلاث فقط: `CREATE SEQUENCE`، `CREATE SESSION`، `CREATE TABLE` (كلها `ADMIN_OPTION = NO`)؛ الأدوار: لا شيء؛ الصلاحيات على كائنات الآخرين: لا شيء.
+- `outputs/01_osama/A6_user_privs.txt` (لقطة وقت تنفيذ A6 — الخطوة 1): صلاحيات النظام ثلاث فقط: `CREATE SEQUENCE`، `CREATE SESSION`، `CREATE TABLE` (كلها `ADMIN_OPTION = NO`)؛ الأدوار: لا شيء؛ الصلاحيات على كائنات الآخرين: لا شيء. (الصلاحيات التي أُضيفت لاحقاً لتشغيل الجزء الثاني موضحة في الملاحظات أدناه وفي `outputs/01_osama/A6_part2_grants.txt`.)
 - `outputs/01_osama/A6_connect_test.txt`: اتصال فعلي باسم `homeworku/Homework2026@//localhost:1521/FREEPDB1` من داخل الحاوية (ومن Windows عبر المنفذ 1522): `CONNECTED_USER = HOMEWORKU`، `SERVICE_NAME = freepdb1`، وقائمة الجداول العشرة تظهر لأن المستخدم هو مالك المخطط.
 
 **ملاحظات/قرارات تصميمية:**
 - **الانحراف الوحيد عن نص السؤال:** إضافة `CREATE SEQUENCE` إلى الصلاحيات الممنوحة، وهي ضرورة تقنية لأعمدة `IDENTITY` في المخطط (القرار D7)؛ بدونها لا يمكن تنفيذ A10 أصلاً. الصلاحيات لا تزال «الحد الأدنى الممكن»: لا شيء غير الاتصال وإنشاء الجداول وإنشاء التسلسلات الضرورية لتلك الجداول.
-- كلمة المرور `Homework2026` هي كلمة مرور المشروع الاتفاقية (غير سرية)، ومستخدم `homeworku` سيستقبل لاحقاً (في A7 مع محمد) دور `HOMEWORK_ROLE` الذي يضيف `CREATE INDEX` وصلاحيات DML على جدول في مخطط آخر — دون أن تتغير صلاحياته المباشرة المذكورة أعلاه.
+- كلمة المرور `Homework2026` هي كلمة مرور المشروع الاتفاقية (غير سرية). بعد هذه الخطوة (وقت لقطة A6) تُمنح `homeworku` لاحقاً الصلاحيات التي تتطلبها المهام التالية، وتُوثَّق كلٌّ في موضعها:
+  - في **A7** (محمد): دور `HOMEWORK_ROLE` (`CREATE SESSION` + `SELECT, INSERT, UPDATE, DELETE` على `homework_other.branch_targets`) — ولا يتضمن `CREATE INDEX` لأنها ليست صلاحية نظام في Oracle أصلاً؛ مالك الجدول ينشئ الفهارس على جداوله مباشرة (وقد وثّق محمد ذلك في قسمه).
+  - **A9**: `READ, WRITE ON DIRECTORY homework_backup_dir` لتنفيذ التصدير المنطقي.
+  - **B11**: `EXECUTE ON SYS.DBMS_LOCK` لاستخدام `DBMS_LOCK.SLEEP` في تجربة الجمود.
+  - **تجميع الجزء الثاني (G6):** `CREATE PROCEDURE, CREATE TRIGGER, CREATE VIEW` عبر السكربت `sql/01_osama/01b_part2_grants.sql` (مخرجه `outputs/01_osama/A6_part2_grants.txt`، وفيه تظهر الصلاحيات المباشرة بعد المنح: 6 صلاحيات نظام).
+- لذلك فإن `A6_user_privs.txt` لقطة تاريخية للحالة عند تنفيذ A6؛ وعند إعادة البناء النهائي تُلتقط بعد المرحلة 1 وقبل منح صلاحيات الجزء الثاني (انظر `sql/00_INSTALL_RUNBOOK.md`). لا تمنح هذه الخطوة أي صلاحية إدارية (`DBA`، `RESOURCE`، `UNLIMITED TABLESPACE`، `CREATE ANY ...`).
 
 ---
 
@@ -594,7 +599,7 @@ COMMENT ON COLUMN CUSTOMER_ACCOUNT.Ownership_Share IS 'Decimal fraction of owner
 1. **البيئة:** Oracle Database 23ai Free (23.9) داخل Docker، الحاوية `oracle-bank`، الحجم الدائم `oracle-bank-data`، الـ PDB `FREEPDB1`، منفذ المضيف 1522 (لأن 1521 مشغول بـ Oracle XE على الجهاز)، وضع `ARCHIVELOG` مفعّل، `RESOURCE_LIMIT=TRUE`.
 2. **تثبيت الوسم `23.9-slim`:** لأن `23-slim/latest` الحالي هو Oracle 26ai وليس 23ai.
 3. **`CREATE SMALLFILE TABLESPACE`** في A1: لأن الافتراضي في 23ai هو bigfile الذي يرفض ثلاثة ملفات (`ORA-32774`).
-4. **`CREATE SEQUENCE` ضمن صلاحيات `homeworku`:** ضرورة تقنية لأعمدة `IDENTITY` (بدونها `ORA-01031` عند إنشاء أول جدول)؛ وهي الصلاحية الإضافية الوحيدة، مع بقاء المبدأ: الحد الأدنى من الصلاحيات، بلا أدوار ولا صلاحيات على كائنات الغير.
+4. **`CREATE SEQUENCE` ضمن صلاحيات `homeworku` وقت A6:** ضرورة تقنية لأعمدة `IDENTITY` (بدونها `ORA-01031` عند إنشاء أول جدول). لاحقاً تُضاف فقط الصلاحيات التي تتطلبها مهام الجزء الثاني: `CREATE PROCEDURE, CREATE TRIGGER, CREATE VIEW` (سكربت التكامل `01b_part2_grants.sql`)، و`EXECUTE ON DBMS_LOCK` (B11)، و`READ, WRITE` على دليل النسخ الاحتياطي (A9)، ودور `HOMEWORK_ROLE` للقراءة والـ DML على جدول المخطط الآخر (A7) — مع بقاء المبدأ: الحد الأدنى من الصلاحيات، دون أي صلاحية إدارية (`DBA`/`RESOURCE`/`UNLIMITED TABLESPACE`/`CREATE ANY`). ملف `A6_user_privs.txt` لقطة للحظة A6؛ والتفاصيل في `A6_part2_grants.txt` وأقسام A7/A9.
 5. **`PASSWORD_GRACE_TIME 0`** في A5 ليتم «التغيير كل 30 يوماً» بدقة.
 6. **قاعدة المشرفة D15** («لكل عميل حساب واحد على الأقل») قاعدة بيانات لا DDL؛ تُطبَّق في سكربت البذور (الخطوة 2) مع فحص «عملاء بلا حساب = 0 صفوف».
 7. **إعادة التشغيل الآمنة:** `01_environment.sql` و`02_schema.sql` و`test_schema.sql` جميعها قابلة لإعادة التشغيل دون أخطاء ولا آثار جانبية، وجُرِّبت إعادة تشغيلها فعلياً.

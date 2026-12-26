@@ -4,8 +4,10 @@
 -- Task        : B8 - Bitmap index candidate cardinalities + temporary demo
 --                    EXPLAIN PLAN (index dropped cleanly at the end).
 -- Run as      : homeworku (homeworku/Homework2026@//localhost:1521/FREEPDB1)
--- Prereq      : Seed data loaded (03_seed_data.sql) and HOMEWORK_ROLE granted
---               (04_role_and_grants.sql - provides CREATE INDEX privilege).
+-- Prereq      : Seed data loaded (03_seed_data.sql). No extra privilege needed:
+--               HOMEWORKU owns TRANSACTION, so it may index it (CREATE INDEX
+--               is not an Oracle system privilege; HOMEWORK_ROLE is not used).
+--               Run before 12_audit_tests.sql (B7) so cardinalities are seed state.
 -- Rerun       : safe - drops BIX_TXN_TYPE_DEMO before/after demo.
 -- Outputs     : /work/outputs/02_muhammad/B8_cardinalities.txt
 --               /work/outputs/02_muhammad/B8_bitmap_demo_plan.txt

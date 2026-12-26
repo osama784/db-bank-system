@@ -1,0 +1,36 @@
+============================================================================
+A6 (Part 2 prerequisite) - PL/SQL object creation grants for HOMEWORKU
+Run as SYSDBA on pluggable database FREEPDB1
+============================================================================
+
+1) Direct system privileges of HOMEWORKU BEFORE this step (Step 1 state):
+
+GRANTEE        PRIVILEGE                ADMIN_OP
+-------------- ------------------------ ----------
+HOMEWORKU      CREATE SEQUENCE          NO
+HOMEWORKU      CREATE SESSION           NO
+HOMEWORKU      CREATE TABLE             NO
+
+3 rows selected.
+
+
+2) Executing: GRANT CREATE PROCEDURE, CREATE TRIGGER, CREATE VIEW TO homeworku
+
+Grant succeeded.
+
+
+3) Direct system privileges of HOMEWORKU AFTER this step (6 rows):
+
+GRANTEE        PRIVILEGE                ADMIN_OP
+-------------- ------------------------ ----------
+HOMEWORKU      CREATE PROCEDURE         NO
+HOMEWORKU      CREATE SEQUENCE          NO
+HOMEWORKU      CREATE SESSION           NO
+HOMEWORKU      CREATE TABLE             NO
+HOMEWORKU      CREATE TRIGGER           NO
+HOMEWORKU      CREATE VIEW              NO
+
+6 rows selected.
+
+
+A6 Part 2 grants applied. The Part 2 modules can now be installed as HOMEWORKU.

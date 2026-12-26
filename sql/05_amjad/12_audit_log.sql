@@ -3,7 +3,8 @@
 -- Owner       : Amjad (Step 5 - Audit, Performance Tuning & Instance Monitoring)
 -- Task        : B6  AUDIT_LOG + TRG_AUDIT_* on all 10 bank tables
 -- Run as      : homeworku
--- Prereq      : schema + seed; Yassin objects installed (D11: audit after seed)
+-- Prereq      : schema + seed; Yassin objects installed (D11: audit after seed).
+--               Requires CREATE TRIGGER on HOMEWORKU (01b_part2_grants.sql).
 -- Rules       : no COMMIT in triggers; no audit trigger on AUDIT_LOG;
 --               JSON keys = uppercase column names; NULL ON NULL; RETURNING CLOB
 -- Rerun       : safe - table created only if missing; triggers CREATE OR REPLACE

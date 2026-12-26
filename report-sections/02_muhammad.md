@@ -41,7 +41,7 @@
 - **مرجع B1:** `C1=23000`، `C2=-2600`، `C3=23500`، `C4=17700`، `C5=7600`، `C6=5000` (الأصول `108,200` − الدين المعتمد `34,000` = `74,200`).
 - **مرجع B10 (بالترتيب الفعلي):**
   1. العميل `2` (`Sara Haddad`) — القرض `3` (`20000`) — `3` دفعات — غرامات `165` — آخر دفعة `2025-07-10`.
-  2. العميل `3` (`Omar Nasser`) — القرض `4` (`9000`) — `2` دفعتان — غرامات `50` — آخر دفعة `2025-11-20`.
+  2. العميل `3` (`Omar Nasser`) — القرض `4` (`9000`) — دفعتان — غرامات `50` — آخر دفعة `2025-11-20`.
   3. العميل `1` (`Ahmed Khalil`) — القرض `1` (`12000`) — `1` دفعة — غرامة `25` — آخر دفعة `2025-05-15`.
 
 **الكود:** `sql/02_muhammad/03_seed_data.sql`.
@@ -107,17 +107,18 @@
 - أداة **RMAN** مخصصة للنسخ **الفيزيائي** ولا تدعم `BACKUP SCHEMA` مباشرة.
 - أداة **Data Pump (`expdp`)** هي الإجابة المباشرة عن نسخ «كامل عناصر الحساب» (جداول + بيانات + فهارس + قيود + تعليقات + صلاحيات + كائنات PL/SQL لاحقاً) مع ملف `LOGFILE` مدمج.
 
-**ما تم التحقق منه فعلياً:**
+**ما تم التحقق منه فعلياً (المخرجات النهائية بعد التكامل الكامل — G6):**
 1. **الفحص المسبق (`A9_log_mode.txt`, `A9_segments_by_tablespace.txt`):**
    - `FREE` في وضع **`ARCHIVELOG`** و`FREEPDB1` في وضع **`READ WRITE`**.
-   - جميع مقاطع `HOMEWORKU` داخل **`HOMEWORKTS`** فقط: `10` جداول (`0.63 MB`) و`14` فهرساً (`0.88 MB`)، و`SEGMENTS_OUTSIDE_HOMEWORKTS = 0`.
+   - جميع مقاطع `HOMEWORKU` داخل **`HOMEWORKTS`** فقط بعد تركيب كل وحدات الجزء الثاني: `11` جدولاً (`0.69 MB`، منها `AUDIT_LOG`)، `17` فهرساً (`1.06 MB`)، و`2` `LOBINDEX` (`0.13 MB`) مع `2` `LOBSEGMENT` (`0.5 MB`)، و`SEGMENTS_OUTSIDE_HOMEWORKTS = 0`.
    - مقاطع `HOMEWORK_OTHER` داخل **`USERS`** (`4` مقاطع).
    - أُنشئ الدليل `HOMEWORK_BACKUP_DIR` (`'/opt/oracle/backup/homeworku'`) ومنح `READ, WRITE` لـ `HOMEWORKU`.
 2. **التصدير المنطقي Data Pump (`A9_datapump_export.log`):**
    - **اكتشاف تشغيلي مهم جداً:** عند تشغيل `expdp` بحساب `HOMEWORKU` مباشرة فشل بالخطأ **`ORA-02391: exceeded simultaneous SESSIONS_PER_USER limit`** في العامل `DW00`، لأن الـ Profile **`HOMEWORKPF`** (من المهمة **A5**) يقيد `HOMEWORKU` بجلستين متزامنتين فقط بينما Data Pump يفتح **3 جلسات** (العميل + `DM00` + `DW00`).
-   - **الحل الصحيح دون إضعاف `HOMEWORKPF`:** تنفيذ `expdp` بحساب **`SYSTEM`** مع `SCHEMAS=HOMEWORKU`؛ وقد اكتمل التصدير بنجاح تام:
-     - `Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed` (ملف التفريغ `/opt/oracle/backup/homeworku/homeworku_01.dmp` بحجم `1.5M`، محفوظ خارج Git).
-     - **ملاحظة:** الجدول المؤقت `HOMEWORKU.SYS_EXPORT_SCHEMA_01` المتبقّي من المحاولة الفاشلة الأولى ظهر في سجل التصدير وحُذف بعدها مباشرة (`DROP TABLE SYS_EXPORT_SCHEMA_01 PURGE`) ليبقى عدد جداول `HOMEWORKU` مساوياً `10` تماماً.
+   - **الحل الصحيح دون إضعاف `HOMEWORKPF`:** تنفيذ `expdp` بحساب **`SYSTEM`** مع `SCHEMAS=HOMEWORKU`؛ وقد اكتمل التصدير النهائي بنجاح تام:
+     - `Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Dec 26 19:42:50 2026 elapsed 0 00:00:44` (ملف التفريغ `/opt/oracle/backup/homeworku/homeworku_01.dmp` بحجم `1,183,744` بايت ≈ `1.13 MB`، محفوظ خارج Git).
+     - السجل النهائي نظيف ويشمل كامل عناصر المخطط: الجداول الأحد عشر مع صفوفها (`AUDIT_LOG` 6 صفوف، `TRANSACTION` 16 صفاً بعد تجربة B7، `LOAN_PAYMENT` 12، ...)، والكائنات البرمجية `FUNCTION` و`PROCEDURE` و`VIEW` وقوادح `TABLE/TRIGGER` و`VIEW/TRIGGER` (`INSTEAD OF`)، والفهارس (بما فيها الفهارس التنازلية الوظيفية)، والقيود والتعليقات وأعمدة `IDENTITY` والحصص والإحصاءات.
+     - (ملاحظة تاريخية: المحاولة الأولى بحساب `HOMEWORKU` فشلت بـ `ORA-02391` وتركت الجدول المؤقت `HOMEWORKU.SYS_EXPORT_SCHEMA_01` الذي حُذف لاحقاً؛ أما السجل والمخرجات المعروضة هنا فهي من التشغيل النهائي النظيف بعد اكتمال المخطط.)
 3. **النسخ الفيزيائي بـ RMAN (`06_rman_backup.rman`):**
    - السكربت جاهز (`CONFIGURE CONTROLFILE AUTOBACKUP ON;`, `BACKUP AS COMPRESSED BACKUPSET TABLESPACE HOMEWORKTS;`, `LIST BACKUP ... SUMMARY;`, `REPORT SCHEMA;`).
    - **قيد الصورة `slim`:** صورة `gvenzl/oracle-free:23.9-slim` تحذف الملف التنفيذي `rman` من `$ORACLE_HOME/bin`. عند التكامل النهائي (**G6**) يُشغَّل السكربت على الصورة الكاملة `gvenzl/oracle-free:23.9` أو تثبيت Oracle كامل.
@@ -150,6 +151,8 @@
 | `CARD.CARD_NUMBER` | غير مرشّح (فريد) | 6 | 6 | فريد (B-tree) |
 | `CUSTOMER.EMAIL` | غير مرشّح (فريد) | 6 | 6 | فريد (B-tree) |
 | `EXTERNAL_CUSTOMER.IBAN_NUMBER` | غير مرشّح (عالية) | 3 | 3 | معرّف خارجي (B-tree) |
+
+**أعمدة المفاتيح الأجنبية مثل `Customer_ID` و`Account_ID` و`Loan_ID` ليست مرشحة لـ Bitmap** رغم صغر نطاقها في البيانات التجريبية: فهي أعمدة ربط (joins) وقيود مفاتيح، والـ B-tree هو الأنسب لها.
 
 ### تحذير OLTP
 **لا يُترك Bitmap Index على جداول المعاملات التشغيلية** (`TRANSACTION`, `ACCOUNT`, `LOAN_PAYMENT`) لأن تعديل صف واحد يقفل مقطع الـ Bitmap كاملاً لتلك القيمة فيحجب العمليات المتزامنة الأخرى ويزيد كلفة الصيانة؛ بل يقتصر استخدامه على نسخة تقارير/مستودع بيانات للقراءة فقط.

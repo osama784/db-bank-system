@@ -18,17 +18,17 @@ An Oracle Database project implementing a bank management system: environment se
 
 Each member leaves: final scripts, test scripts, captured outputs, an Arabic report section, and a handoff note. Handoff chain: Osama → Muhammad → Alaa → Yassin → Amjad → Osama (final Arabic report).
 
-## Repository layout (planned)
+## Repository layout
 
 ```
 docs/                 assignment PDF (given, never modified)
 sql/00_INSTALL_RUNBOOK.md   exact ordered commands for a clean rebuild
-sql/01_osama/         environment + schema
+sql/01_osama/         environment + schema + Part 2 grants (01b_part2_grants.sql)
 sql/02_muhammad/      seed data, role & grants, redo log, backups, bitmap analysis
 sql/03_alaa/          accounts PL/SQL + deadlock demo
 sql/04_yassin/        loans PL/SQL + risk report
 sql/05_amjad/         audit log, tuning, monitoring
-outputs/<NN>_<name>/  captured outputs (spool .txt / screenshots .png)
+outputs/<NN>_<name>/  captured outputs (spool .txt + rendered .png figures)
 report-sections/      Arabic draft per member
 handoff/              handoff notes (G1…G5)
 report/               final Arabic report (DOCX + PDF + assets)
@@ -37,7 +37,7 @@ report/               final Arabic report (DOCX + PDF + assets)
 ## Environment
 
 - Oracle Database 23ai Free (23.9) running in **Docker**: image `gvenzl/oracle-free:23.9-slim`, container `oracle-bank`, volume `oracle-bank-data`, PDB/service `FREEPDB1`, host port `1522` → container `1521`. Full `docker run` command and rebuild steps: `sql/00_INSTALL_RUNBOOK.md`.
-- Main schema user: `homeworku` (project convention password `Homework2026`), default tablespace `homeworkts`, temporary tablespace `homeworktemp` (database default), profile `homeworkpf`, direct system privileges `CREATE SESSION, CREATE TABLE, CREATE SEQUENCE` (the third is required by Oracle for `IDENTITY` columns).
+- Main schema user: `homeworku` (project convention password `Homework2026`), default tablespace `homeworkts`, temporary tablespace `homeworktemp` (database default), profile `homeworkpf`. Direct system privileges: `CREATE SESSION, CREATE TABLE, CREATE SEQUENCE` at Step 1 (the third is required by Oracle for `IDENTITY` columns), plus `CREATE PROCEDURE, CREATE TRIGGER, CREATE VIEW` granted for the Part 2 modules by `sql/01_osama/01b_part2_grants.sql` (6 direct privileges in the final state; no DBA/RESOURCE/UNLIMITED TABLESPACE/CREATE ANY).
 - Seed data is English ASCII; the final report is Arabic.
 
 ## Status
@@ -50,7 +50,7 @@ report/               final Arabic report (DOCX + PDF + assets)
 | 3 | Alaa | G3 — accounts PL/SQL + deadlock | ✅ Done (2026-12-26) — see `handoff/03-alaa-DONE.md` |
 | 4 | Yassin | G4 — loans PL/SQL + risk report | ✅ Done (2026-12-26) — see `handoff/04-yassin-DONE.md` |
 | 5 | Amjad | G5 — audit + tuning + monitoring | ✅ Done (2026-12-26) — see `handoff/05-amjad-DONE.md` |
-| 6 | Osama | G6 — final rebuild + Arabic report | ⏳ Next |
+| 6 | Osama | G6 — final rebuild + Arabic report | 🔨 Code merged to `main` and clean rebuild verified (2026-12-26); Arabic report pending — see `handoff/06-osama-REPORT-HANDOFF.md` |
 
 ## How to run
 

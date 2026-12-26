@@ -9,9 +9,6 @@ No errors.
 View created.
 
 
-View created.
-
-
 Trigger created.
 
 No errors.

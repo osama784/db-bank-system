@@ -5,6 +5,9 @@
 -- Run as      : homeworku
 -- Prereq      : 12_audit_log.sql; clean seed balances 101=25000, 102=8000
 -- Note        : B7 demo COMMITs the 15000 transfer 101 -> 102
+-- Rerun       : NOT idempotent - after a run 101=10000 and 102=23000, so a
+--               second B7 call fails with -20013. Reseed first by re-running
+--               the rebuild phases from 02_schema.sql (see runbook).
 -- ============================================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET DEFINE OFF

@@ -167,7 +167,6 @@ SELECT c.customer_id,
 FROM   customer c
 JOIN   loan l          ON l.customer_id = c.customer_id
 JOIN   loan_payment p  ON p.loan_id     = l.loan_id;
-/
 
 CREATE OR REPLACE TRIGGER TRG_V_CLP_INS
 INSTEAD OF INSERT ON v_customer_loan_payments

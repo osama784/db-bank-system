@@ -2,9 +2,13 @@
 -- File        : sql/05_amjad/14_controlfile_check.sql
 -- Owner       : Amjad (Step 5)
 -- Task        : A2 inspect control files at MOUNT
--- Run as      : SYSDBA on CDB$ROOT (control files belong to the CDB)
+-- Run as      : SYSDBA on CDB$ROOT via OS auth (control files belong to the CDB):
+--               docker exec -i oracle-bank sqlplus -S / as sysdba "@/work/sql/05_amjad/14_controlfile_check.sql"
 -- WARNING     : bounces the instance. Nobody else should be connected.
 -- After       : database is OPEN; PDB FREEPDB1 is opened READ WRITE
+-- Rerun       : not idempotent by nature (bounces the instance); safe when no
+--               other session is connected
+-- Output      : /work/outputs/05_amjad/A2_controlfile_mount.txt
 -- ============================================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET DEFINE OFF

@@ -5,6 +5,8 @@
 -- Run as      : homeworku
 -- Prereq      : Yassin covering index IX_LP_OVERDUE_COVER already exists
 --               (leading Late_Fee does not serve Customer_ID lookups)
+-- Rerun       : safe - drops IX_LOAN_PAYMENT_CUST_DATE (if present) before the
+--               baseline EXPLAIN so BEFORE/AFTER stay honest
 -- ============================================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET DEFINE OFF
@@ -14,6 +16,19 @@ SET TAB OFF
 SET TRIMSPOOL ON
 SET FEEDBACK ON
 WHENEVER SQLERROR CONTINUE
+
+-- Re-run safety (self-normalising): drop the index if a previous run created
+-- it, so the BEFORE plan below is always captured without
+-- IX_LOAN_PAYMENT_CUST_DATE (only Yassin's covering index may exist).
+DECLARE
+  v_n NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_n FROM user_indexes WHERE index_name = 'IX_LOAN_PAYMENT_CUST_DATE';
+  IF v_n > 0 THEN
+    EXECUTE IMMEDIATE 'DROP INDEX ix_loan_payment_cust_date';
+  END IF;
+END;
+/
 
 VARIABLE customer_id NUMBER
 EXEC :customer_id := 1

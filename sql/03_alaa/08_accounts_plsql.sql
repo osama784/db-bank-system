@@ -102,6 +102,16 @@ BEGIN
       'Invalid transfer amount: ' || NVL(TO_CHAR(p_amount), 'NULL'));
   END IF;
 
+  -- Explicit NULL checks: LEAST/GREATEST and '=' ignore NULLs, so without
+  -- these a NULL sender would be reported as a missing receiver.
+  IF p_from_account_id IS NULL THEN
+    RAISE_APPLICATION_ERROR(-20012, 'Sender account not found: NULL');
+  END IF;
+
+  IF p_to_account_id IS NULL THEN
+    RAISE_APPLICATION_ERROR(-20014, 'Receiver account not found: NULL');
+  END IF;
+
   IF p_from_account_id = p_to_account_id THEN
     RAISE_APPLICATION_ERROR(-20011,
       'Sender and receiver accounts must be different: ' || p_from_account_id);

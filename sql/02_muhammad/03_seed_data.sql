@@ -6,7 +6,14 @@
 -- Run as      : homeworku (homeworku/Homework2026@//localhost:1521/FREEPDB1)
 -- Prereq      : Phase 1 (01_environment.sql) and Phase 2 (02_schema.sql) done.
 --               Audit triggers must NOT be installed yet (design decision D11).
--- Rerun       : safe - FK-safe DELETE block (children -> parents) before INSERT
+-- Rerun       : load-only - run ONLY on a schema without the Part 2 triggers,
+--               i.e. after 02_schema.sql and BEFORE 10_loans_plsql.sql /
+--               12_audit_log.sql. Once TRG_LOAN_PAYMENT_BI exists the 12 seed
+--               LOAN_PAYMENT inserts would be deducted from ACCOUNT, and the
+--               audit triggers would write AUDIT_LOG rows for seed data. To
+--               reseed later, re-run the rebuild phases from 02_schema.sql
+--               (see sql/00_INSTALL_RUNBOOK.md). The FK-safe DELETE block
+--               (children -> parents) still runs before the INSERTs.
 -- Output      : /work/outputs/02_muhammad/seed_verification.txt
 -- ============================================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED

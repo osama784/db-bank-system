@@ -2,7 +2,11 @@
 -- File        : sql/05_amjad/15_memory_components.sql
 -- Owner       : Amjad (Step 5)
 -- Task        : A3 actual allocated size of every memory component
--- Run as      : SYSDBA (V$ views)
+-- Run as      : SYSDBA (V$ views) - any container; queries filter CON_ID = 0:
+--               docker exec -i oracle-bank sqlplus -S / as sysdba "@/work/sql/05_amjad/15_memory_components.sql"
+-- Prereq      : database OPEN; nobody else needs to be connected
+-- Rerun       : safe - read-only queries
+-- Outputs     : /work/outputs/05_amjad/A3_*.txt
 -- ============================================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET DEFINE OFF

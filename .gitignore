@@ -19,3 +19,7 @@ desktop.ini
 *.swp
 .idea/
 .vscode/
+
+# Python caches
+__pycache__/
+*.pyc
