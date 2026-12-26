@@ -1,0 +1,33 @@
+============================================================================
+B1 - F_CUSTOMER_NET_BALANCE on clean seed
+Expected: 1=23000.00  2=-2600.00  3=23500.00  4=17700.00  5=7600.00  6=5000.00
+============================================================================
+
+All customers:
+
+CUSTOMER_ID FULL_NAME            NET_BALANCE
+----------- -------------------- -----------
+          1 Ahmed Khalil           23,000.00
+          2 Sara Haddad            -2,600.00
+          3 Omar Nasser            23,500.00
+          4 Lina Mansour           17,700.00
+          5 Khalid Amin             7,600.00
+          6 Rana Youssef            5,000.00
+
+6 rows selected.
+
+
+Single-customer call (Customer_ID = 1):
+
+CUSTOMER_ID FULL_NAME            NET_BALANCE
+----------- -------------------- -----------
+          1 Ahmed Khalil           23,000.00
+
+1 row selected.
+
+
+Missing customer (expected -20001):
+Caught: ORA-20001: Customer not found: 9999
+
+PL/SQL procedure successfully completed.
+

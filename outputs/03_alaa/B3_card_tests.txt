@@ -1,0 +1,100 @@
+============================================================================
+B3 - P_CARD_PAYMENT tests (all mutating cases rolled back)
+============================================================================
+
+Seed cards used by the tests:
+
+   CARD_ID CARD_NUMBER        CVV CARD_STATU EXPIRATION_DATE    ACCOUNT_ID CUSTOMER_ID
+---------- ------------------ --- ---------- ------------------ ---------- -----------
+         1 4111222233334441   123 ACTIVE     31-JAN-29                 101           1
+         2 4111222233334442   234 ACTIVE     31-MAR-29                 102           2
+         3 4111222233334443   345 ACTIVE     31-DEC-29                 104           3
+         4 4111222233334444   456 BLOCKED    30-JUN-28                 106           4
+         5 4111222233334445   567 EXPIRED    31-DEC-23                 106           4
+         6 4111222233334446   678 ACTIVE     28-FEB-30                 107           5
+
+6 rows selected.
+
+
+B3 positive: Card 1 payment 120.00 from account 101
+Balance 101 BEFORE:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+
+1 row selected.
+
+
+Savepoint created.
+
+P_CARD_PAYMENT card 1 / 120.00 succeeded (not committed).
+
+PL/SQL procedure successfully completed.
+
+Balance 101 AFTER (expected 24880.00):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24880
+
+1 row selected.
+
+New TRANSACTION row (WITHDRAWAL, sender 101, card 1):
+
+TRANSACTION_ID TRANSACTION_DATE                                                            TRANSACTION_     AMOUNT DESCRIPTION                          SENDER_ACCOUNT_ID RECEIVER_ACCOUNT_ID    CARD_ID
+-------------- --------------------------------------------------------------------------- ------------ ---------- ------------------------------------ ----------------- ------------------- ----------
+          1003 26-DEC-26 02.16.34.823540 PM                                                WITHDRAWAL          120 B3 positive card payment                           101                              1
+
+1 row selected.
+
+
+Rollback complete.
+
+Rolled back B3 positive test. Seed balance restored.
+
+B3 negative cases
+Snapshot BEFORE:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+       106       2300
+
+3 rows selected.
+
+
+TXN_COUNT_BEFORE
+----------------
+              15
+
+1 row selected.
+
+unknown card -> ORA-20015: Card not found: 0000000000000000
+wrong CVV -> ORA-20016: Invalid CVV for card 4111222233334441
+expired card 5 -> ORA-20017: Card expired: 4111222233334445
+blocked card 4 -> ORA-20018: Card is not active (status=BLOCKED)
+card/account mismatch -> ORA-20019: Card 4111222233334441 does not belong to account 102
+insufficient funds -> ORA-20013: Insufficient balance on account 101 (balance=25000, amount=1000000)
+amount 0 -> ORA-20010: Invalid payment amount: 0
+
+PL/SQL procedure successfully completed.
+
+Balances AFTER negative cases (must match seed):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+       106       2300
+
+3 rows selected.
+
+
+TXN_COUNT_AFTER
+---------------
+             15
+
+1 row selected.
+

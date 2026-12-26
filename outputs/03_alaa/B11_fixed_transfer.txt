@@ -1,0 +1,33 @@
+﻿B11 fixed path: two homeworku sessions calling P_TRANSFER_FUNDS
+Session A: P_TRANSFER_FUNDS(101, 102, 500) then hold locks 8s then COMMIT
+Session B: started 3s later, P_TRANSFER_FUNDS(102, 101, 300) then COMMIT
+No ORA-00060. Both transfers succeeded.
+
+===== SESSION A =====
+Session A: fixed transfer 500 from 101 to 102
+PL/SQL procedure successfully completed.
+Session A holding locks, sleeping 8 seconds before COMMIT
+PL/SQL procedure successfully completed.
+Commit complete.
+Session A committed
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24800
+       102       8200
+
+===== SESSION B =====
+Session B: fixed transfer 300 from 102 to 101
+PL/SQL procedure successfully completed.
+Commit complete.
+Session B committed
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24800
+       102       8200
+
+===== FINAL =====
+Expected on seed: 101 = 25000 - 500 + 300 = 24800
+                  102 =  8000 + 500 - 300 =  8200
+Actual final balances: 101 = 24800 , 102 = 8200

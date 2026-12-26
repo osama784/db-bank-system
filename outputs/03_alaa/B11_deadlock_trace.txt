@@ -1,0 +1,37 @@
+﻿Trace file: /opt/oracle/diag/rdbms/free/FREE/trace/FREE_ora_592.trc
+Captured: 2026-12-26 after two-session naive transfer demo
+
+DEADLOCK DETECTED ( ORA-00060 )
+See Note 60.1 at My Oracle Support for Troubleshooting ORA-60 Errors
+
+[Transaction Deadlock]
+
+The following deadlock is not an ORACLE error. It is a
+deadlock due to user error in the design of an application
+or from issuing incorrect ad-hoc SQL. The following
+information may aid in determining the deadlock:
+
+Deadlock graph:
+                                          ------------Blocker(s)-----------  ------------Waiter(s)------------
+Resource Name                             process session holds waits serial  process session holds waits serial
+TX-00040021-00000242-5BE0B2AE-00000000         75     211     X        17379      77     213           X  64661
+TX-00050008-00000299-5BE0B2AE-00000000         77     213     X        64661      75     211           X  17379
+
+----- Information for waiting sessions -----
+Session 211:
+Holds resource TX-00040021-00000242-5BE0B2AE-00000000 acquired 18 seconds ago.
+  sid: 211 ser: 17379 audsid: 10020 user: 135/HOMEWORKU
+  pdb: 3/FREEPDB1
+  pid: 75 ospid: 592
+  current SQL:
+  SELECT BALANCE FROM ACCOUNT WHERE ACCOUNT_ID = :B1 FOR UPDATE
+
+Session 213:
+Holds resource TX-00050008-00000299-5BE0B2AE-00000000 acquired 15 seconds ago.
+  sid: 213 ser: 64661 audsid: 10021 user: 135/HOMEWORKU
+  pdb: 3/FREEPDB1
+  pid: 77 ospid: 602
+  current SQL:
+  SELECT BALANCE FROM ACCOUNT WHERE ACCOUNT_ID = :B1 FOR UPDATE
+
+----- End of information for waiting sessions -----

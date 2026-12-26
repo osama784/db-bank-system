@@ -1,0 +1,24 @@
+﻿Session A: naive transfer 500 from 101 to 102
+Naive demo locked sender 101; sleeping 12 second(s) to widen the race window.
+BEGIN P_TRANSFER_NAIVE_DEMO(101, 102, 500, 12); END;
+
+*
+ERROR at line 1:
+ORA-00060: deadlock detected while waiting for resource
+ORA-06512: at "HOMEWORKU.P_TRANSFER_NAIVE_DEMO", line 23
+ORA-06512: at line 1
+Help: https://docs.oracle.com/error-help/db/ora-00060/
+
+
+Session A balances after call:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101	25000
+       102	 8000
+
+
+Rollback complete.
+
+Session A rolled back.
+

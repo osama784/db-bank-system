@@ -1,0 +1,38 @@
+============================================================================
+Step 3 - Installing Alaa PL/SQL objects (B1, B2, B3)
+============================================================================
+
+Function created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Installed objects:
+
+OBJECT_NAME                      OBJECT_TYPE      STATUS
+-------------------------------- ---------------- ----------
+F_CUSTOMER_NET_BALANCE           FUNCTION         VALID
+P_CARD_PAYMENT                   PROCEDURE        VALID
+P_TRANSFER_FUNDS                 PROCEDURE        VALID
+TRG_TXN_CARD_CHECK               TRIGGER          VALID
+
+4 rows selected.
+
+
+USER_ERRORS for Alaa objects (expected: no rows):
+
+no rows selected
+
+
+08_accounts_plsql.sql finished.

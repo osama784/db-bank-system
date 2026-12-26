@@ -1,0 +1,18 @@
+﻿Session B: naive transfer 300 from 102 to 101
+Naive demo locked sender 102; sleeping 12 second(s) to widen the race window.
+Naive demo transfer completed: 102 -> 101 amount 300
+
+PL/SQL procedure successfully completed.
+
+Session B balances after call:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101	25300
+       102	 7700
+
+
+Rollback complete.
+
+Session B rolled back.
+

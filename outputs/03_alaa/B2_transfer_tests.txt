@@ -1,0 +1,119 @@
+============================================================================
+B2 - P_TRANSFER_FUNDS tests (all mutating cases rolled back)
+============================================================================
+
+B2 positive: transfer 500 from 101 to 102
+Balances BEFORE:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+
+2 rows selected.
+
+
+Savepoint created.
+
+P_TRANSFER_FUNDS(101, 102, 500) succeeded (not committed).
+
+PL/SQL procedure successfully completed.
+
+Balances AFTER (expected 101=24500.00, 102=8500.00):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24500
+       102       8500
+
+2 rows selected.
+
+New TRANSACTION row:
+
+TRANSACTION_ID TRANSACTION_DATE                                                            TRANSACTION_     AMOUNT DESCRIPTION                          SENDER_ACCOUNT_ID RECEIVER_ACCOUNT_ID    CARD_ID
+-------------- --------------------------------------------------------------------------- ------------ ---------- ------------------------------------ ----------------- ------------------- ----------
+          1002 26-DEC-26 02.16.34.783534 PM                                                TRANSFER            500 B2 positive test 101 to 102                        101                 102
+
+1 row selected.
+
+
+Rollback complete.
+
+Rolled back B2 positive test. Seed balances restored.
+
+B2 negative cases (each must leave balances and TRANSACTION unchanged)
+Snapshot BEFORE negative cases:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+
+2 rows selected.
+
+
+TXN_COUNT_BEFORE
+----------------
+              15
+
+1 row selected.
+
+
+MAX_TXN_ID_BEFORE
+-----------------
+               15
+
+1 row selected.
+
+amount 0 -> ORA-20010: Invalid transfer amount: 0
+amount -50 -> ORA-20010: Invalid transfer amount: -50
+amount NULL -> ORA-20010: Invalid transfer amount: NULL
+same account -> ORA-20011: Sender and receiver accounts must be different: 101
+sender missing -> ORA-20012: Sender account not found: 9999
+receiver missing -> ORA-20014: Receiver account not found: 9999
+insufficient -> ORA-20013: Insufficient balance on account 101 (balance=25000, amount=1000000)
+
+PL/SQL procedure successfully completed.
+
+Balances AFTER negative cases (must match seed 101=25000.00, 102=8000.00):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+
+2 rows selected.
+
+
+TXN_COUNT_AFTER
+---------------
+             15
+
+1 row selected.
+
+
+MAX_TXN_ID_AFTER
+----------------
+              15
+
+1 row selected.
+
+
+CHECK constraint backstop: Balance cannot go negative
+UPDATE account SET balance = -1 WHERE account_id = 101
+*
+ERROR at line 1:
+ORA-02290: check constraint (HOMEWORKU.CK_ACCOUNT_BALANCE) violated
+Help: https://docs.oracle.com/error-help/db/ora-02290/
+
+
+
+Rollback complete.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+
+1 row selected.
+
