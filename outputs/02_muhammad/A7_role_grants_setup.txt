@@ -1,0 +1,108 @@
+============================================================================
+A7 - Helper Schema HOMEWORK_OTHER, Role HOMEWORK_ROLE and Grants
+Run as SYSDBA on pluggable database FREEPDB1
+============================================================================
+[A7] HOMEWORK_OTHER already exists - ensured default tablespace USERS (quota 10M).
+[A7] Granted CREATE SESSION, CREATE TABLE to HOMEWORK_OTHER.
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+[A7] Seeded homework_other.branch_targets (3 rows) and secret_table (2 rows).
+[A7] Role HOMEWORK_ROLE already exists - reapplying grants.
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+============================================================================
+Dictionary Verification (SYSDBA view)
+============================================================================
+
+1) HOMEWORK_OTHER user storage check (must be USERS, NOT HOMEWORKTS)
+
+USERNAME           DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE ACCOUNT_STATUS
+------------------ -------------------- -------------------- --------------------------------
+HOMEWORKU          HOMEWORKTS           HOMEWORKTEMP         OPEN
+HOMEWORK_OTHER     USERS                HOMEWORKTEMP         OPEN
+
+2 rows selected.
+
+
+2) Direct system privileges (DBA_SYS_PRIVS)
+Note: HOMEWORKU has 3 direct privileges (CREATE SESSION, CREATE TABLE,
+CREATE SEQUENCE - required by Oracle for IDENTITY columns, see G1).
+
+GRANTEE              PRIVILEGE                 ADM
+-------------------- ------------------------- ---
+HOMEWORKU            CREATE SEQUENCE           NO
+HOMEWORKU            CREATE SESSION            NO
+HOMEWORKU            CREATE TABLE              NO
+HOMEWORK_ROLE        CREATE SESSION            NO
+
+4 rows selected.
+
+
+3) Role assignments (DBA_ROLE_PRIVS)
+
+GRANTEE              GRANTED_ROLE         ADM DEF
+-------------------- -------------------- --- ---
+HOMEWORKU            HOMEWORK_ROLE        NO  YES
+
+1 row selected.
+
+
+4) Object privileges (DBA_TAB_PRIVS)
+
+GRANTEE              OWNER              TABLE_NAME           PRIVILEGE                 GRA
+-------------------- ------------------ -------------------- ------------------------- ---
+HOMEWORKU            SYS                DBMS_LOCK            EXECUTE                   NO
+HOMEWORKU            SYS                HOMEWORK_BACKUP_DIR  READ                      NO
+HOMEWORKU            SYS                HOMEWORK_BACKUP_DIR  WRITE                     NO
+HOMEWORK_ROLE        HOMEWORK_OTHER     BRANCH_TARGETS       DELETE                    NO
+HOMEWORK_ROLE        HOMEWORK_OTHER     BRANCH_TARGETS       INSERT                    NO
+HOMEWORK_ROLE        HOMEWORK_OTHER     BRANCH_TARGETS       SELECT                    NO
+HOMEWORK_ROLE        HOMEWORK_OTHER     BRANCH_TARGETS       UPDATE                    NO
+
+7 rows selected.
+
+
+A7 setup complete.

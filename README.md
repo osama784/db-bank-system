@@ -46,8 +46,8 @@ report/               final Arabic report (DOCX + PDF + assets)
 |---|---|---|---|
 | 0 | Osama | Planning & division | ✅ Done |
 | 1 | Osama | G1 — environment + schema | ✅ Done (2026-12-25) — see `handoff/01-osama-DONE.md` |
-| 2 | Muhammad | G2 — seed + security + backups | 🟡 Scripts ready (pending Oracle run) — see `handoff/02-muhammad-READY-FOR-RUN.md` |
-| 3 | Alaa | G3 — accounts PL/SQL + deadlock | ⏳ Waiting |
+| 2 | Muhammad | G2 — seed + security + backups | ✅ Done (2026-12-26; RMAN pending full image) — see `handoff/02-muhammad-DONE.md` |
+| 3 | Alaa | G3 — accounts PL/SQL + deadlock | ⏳ Next |
 | 4 | Yassin | G4 — loans PL/SQL + risk report | ⏳ Waiting |
 | 5 | Amjad | G5 — audit + tuning + monitoring | ⏳ Waiting |
 | 6 | Osama | G6 — final rebuild + Arabic report | ⏳ Waiting |

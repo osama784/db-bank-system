@@ -1,0 +1,73 @@
+============================================================================
+A7 - Role Proof Tests (NEGATIVE CASES) as HOMEWORKU
+Each statement below is EXPECTED to fail with the noted ORA error.
+============================================================================
+
+[NEG-4] SELECT on ungranted table homework_other.secret_table
+Expected error: ORA-00942 table or view does not exist
+SELECT * FROM homework_other.secret_table
+                             *
+ERROR at line 1:
+ORA-00942: table or view "HOMEWORK_OTHER"."SECRET_TABLE" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+
+[NEG-5] DDL ALTER TABLE on homework_other.branch_targets
+Expected error: ORA-01031 insufficient privileges
+ALTER TABLE homework_other.branch_targets ADD (x NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges
+Help: https://docs.oracle.com/error-help/db/ora-01031/
+
+
+
+[NEG-6] CREATE INDEX on another schema table homework_other.branch_targets
+Expected error: ORA-41900 (23ai) / ORA-01031 (older releases)
+CREATE INDEX ix_bad ON homework_other.branch_targets (Branch_ID)
+                                      *
+ERROR at line 1:
+ORA-41900: missing INDEX privilege on "HOMEWORK_OTHER"."BRANCH_TARGETS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+
+[NEG-7a] Disable all roles (SET ROLE NONE) and SELECT branch_targets
+Expected error: ORA-00942 table or view does not exist
+
+Role set.
+
+
+no rows selected
+
+SELECT * FROM homework_other.branch_targets
+                             *
+ERROR at line 1:
+ORA-00942: table or view "HOMEWORK_OTHER"."BRANCH_TARGETS" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+
+[NEG-7b] Re-enable HOMEWORK_ROLE and verify access returns (expected: 3 rows)
+
+Role set.
+
+
+ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+HOMEWORK_ROLE
+
+1 row selected.
+
+
+ BRANCH_ID TARGET_AMOUNT
+---------- -------------
+         1        500000
+         2        350000
+         3        420000
+
+3 rows selected.
+
+
+Negative tests complete.

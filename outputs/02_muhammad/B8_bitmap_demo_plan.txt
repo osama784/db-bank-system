@@ -1,0 +1,101 @@
+============================================================================
+B8 - Temporary Bitmap Index Demo on TRANSACTION.TRANSACTION_TYPE
+(Index is created for demonstration only and dropped afterwards)
+============================================================================
+
+PL/SQL procedure successfully completed.
+
+
+Index created.
+
+
+PL/SQL procedure successfully completed.
+
+
+[1] Default EXPLAIN PLAN (optimizer may choose FULL TABLE SCAN on 15 rows)
+
+0 rows deleted.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 185056574
+
+----------------------------------------------------------------------------------
+| Id  | Operation          | Name        | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |             |     1 |    14 |     3   (0)| 00:00:01 |
+|   1 |  SORT AGGREGATE    |             |     1 |    14 |            |          |
+|*  2 |   TABLE ACCESS FULL| TRANSACTION |     5 |    70 |     3   (0)| 00:00:01 |
+----------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("TRANSACTION_TYPE"='DEPOSIT' AND "AMOUNT">100)
+
+14 rows selected.
+
+
+[2] Hinted EXPLAIN PLAN forcing BIX_TXN_TYPE_DEMO (shows BITMAP access path)
+
+0 rows deleted.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 1885605700
+
+----------------------------------------------------------------------------------------------------------
+| Id  | Operation                            | Name              | Rows  | Bytes | Cost (%CPU)| Time     |
+----------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                     |                   |     1 |    14 |     5   (0)| 00:00:01 |
+|   1 |  SORT AGGREGATE                      |                   |     1 |    14 |            |          |
+|*  2 |   TABLE ACCESS BY INDEX ROWID BATCHED| TRANSACTION       |     5 |    70 |     5   (0)| 00:00:01 |
+|   3 |    BITMAP CONVERSION TO ROWIDS       |                   |       |       |            |          |
+|*  4 |     BITMAP INDEX SINGLE VALUE        | BIX_TXN_TYPE_DEMO |       |       |            |          |
+----------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("AMOUNT">100)
+   4 - access("TRANSACTION_TYPE"='DEPOSIT')
+
+17 rows selected.
+
+
+[3] Verify query result
+
+DEPOSIT_OVER_100_COUNT
+----------------------
+                     4
+
+1 row selected.
+
+
+[4] Clean up: drop temporary demo bitmap index (do NOT leave on OLTP table)
+
+Index dropped.
+
+
+REMAINING_DEMO_INDEXES
+----------------------
+                     0
+
+1 row selected.
+
+
+8 rows deleted.
+
+
+Commit complete.
+
+
+B8 demo and cleanup complete.

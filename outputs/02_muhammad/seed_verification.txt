@@ -1,0 +1,363 @@
+============================================================================
+Seed Data Load - System Management Bank (Contract section 6.6 + Rule D15)
+Run as HOMEWORKU on pluggable database FREEPDB1
+============================================================================
+Cleanup complete: all 10 bank tables emptied.
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+VERIFICATION BLOCK (Contract section 6.6 + Instructor Rule D15)
+============================================================================
+
+1) Row counts per table (expected: BRANCH 3, EMPLOYEE 5, CUSTOMER 6,
+EXTERNAL_CUSTOMER 3, ACCOUNT 11, CUSTOMER_ACCOUNT 13, CARD 6,
+LOAN 5, LOAN_PAYMENT 12, TRANSACTION 15)
+
+TABLE_NAME         ROW_COUNT
+----------------- ----------
+BRANCH                     3
+EMPLOYEE                   5
+CUSTOMER                   6
+EXTERNAL_CUSTOMER          3
+ACCOUNT                   11
+CUSTOMER_ACCOUNT          13
+CARD                       6
+LOAN                       5
+LOAN_PAYMENT              12
+TRANSACTION               15
+
+10 rows selected.
+
+
+2) Ownership share sum per account (every account must equal 1.00)
+
+ACCOUNT_ID OWNER_COUNT TOTAL_SHARE
+---------- ----------- -----------
+       101           1           1
+       102           1           1
+       103           2           1
+       104           1           1
+       105           1           1
+       106           1           1
+       107           1           1
+       108           2           1
+       109           1           1
+       110           1           1
+       111           1           1
+
+11 rows selected.
+
+
+3) D15 check: customers without an account (expected: 0 rows)
+
+no rows selected
+
+
+4) Key account balances (expected: 101 = 25000.00, 102 = 8000.00, total = 108200.00)
+
+ACCOUNT_ID ACCOUNT_NUMBER       ACCOUNT_TY    BALANCE
+---------- -------------------- ---------- ----------
+       101 101                  CHECKING        25000
+       102 102                  CHECKING         8000
+       111 111                  SAVINGS          5000
+
+3 rows selected.
+
+
+TOTAL_ACCOUNT_BALANCES
+----------------------
+                108200
+
+1 row selected.
+
+
+5) Reference net balances check (B1 expected: C1=23000, C2=-2600, C3=23500,
+C4=17700, C5=7600, C6=5000; sum = 74200.00)
+
+CUSTOMER_ID FULL_NAME                                                                                             WEIGHTED_ASSETS APPROVED_DEBT NET_BALANCE
+----------- ----------------------------------------------------------------------------------------------------- --------------- ------------- -----------
+          1 Ahmed Khalil                                                                                                    34000         11000       23000
+          2 Sara Haddad                                                                                                     13400         16000       -2600
+          3 Omar Nasser                                                                                                     30500          7000       23500
+          4 Lina Mansour                                                                                                    17700             0       17700
+          5 Khalid Amin                                                                                                      7600             0        7600
+          6 Rana Youssef                                                                                                     5000             0        5000
+
+6 rows selected.
+
+
+6) Overdue summary per loan (B10 expected: Loan 3 = 3/165.00/2025-07-10,
+Loan 4 = 2/50.00/2025-11-20, Loan 1 = 1/25.00/2025-05-15)
+
+CUSTOMER_ID FULL_NAME                                                                                                LOAN_ID LOAN_TOTAL OVERDUE_COUNT TOTAL_LATE_FEES LAST_OVERD
+----------- ----------------------------------------------------------------------------------------------------- ---------- ---------- ------------- --------------- ----------
+          2 Sara Haddad                                                                                                    3      20000             3             165 2025-07-10
+          3 Omar Nasser                                                                                                    4       9000             2              50 2025-11-20
+          1 Ahmed Khalil                                                                                                   1      12000             1              25 2025-05-15
+
+3 rows selected.
+
+
+7) Identity check: all seeded IDs must be < 1000
+
+TBL                   MAX_ID
+----------------- ----------
+BRANCH                     3
+EMPLOYEE                   5
+CUSTOMER                   6
+EXTERNAL_CUSTOMER          3
+ACCOUNT                  111
+CARD                       6
+LOAN                       5
+LOAN_PAYMENT              12
+TRANSACTION               15
+
+9 rows selected.
+
+
+Seed data load and verification complete.

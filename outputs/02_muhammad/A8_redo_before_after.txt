@@ -1,0 +1,81 @@
+============================================================================
+A8 - Redo Log Status and Forced Log Switch
+============================================================================
+
+[1] Database log mode
+
+NAME      LOG_MODE     OPEN_MODE
+--------- ------------ --------------------
+FREE      ARCHIVELOG   READ WRITE
+
+1 row selected.
+
+
+[2] Physical Redo Log members (V$LOGFILE)
+
+    GROUP# STATUS  TYPE    MEMBER
+---------- ------- ------- ------------------------------------------------------------
+         1         ONLINE  /opt/oracle/oradata/FREE/redo01.log
+         2         ONLINE  /opt/oracle/oradata/FREE/redo02.log
+
+2 rows selected.
+
+
+[3] Redo Log groups BEFORE switch (V$LOG)
+
+    GROUP#    THREAD#  SEQUENCE#    SIZE_MB    MEMBERS ARC STATUS
+---------- ---------- ---------- ---------- ---------- --- ----------------
+         1          1         17         10          1 YES INACTIVE
+         2          1         18         10          1 NO  CURRENT
+
+2 rows selected.
+
+
+[4] Forcing checkpoint and log switch
+
+System altered.
+
+
+System altered.
+
+
+[5] Redo Log groups AFTER switch (V$LOG)
+Verify: CURRENT moved to the next group and SEQUENCE# increased by 1.
+
+    GROUP#    THREAD#  SEQUENCE#    SIZE_MB    MEMBERS ARC STATUS
+---------- ---------- ---------- ---------- ---------- --- ----------------
+         1          1         19         10          1 NO  CURRENT
+         2          1         18         10          1 NO  ACTIVE
+
+2 rows selected.
+
+
+[6] Archived Log proof (V$ARCHIVED_LOG - last 5 entries)
+Note: On Oracle 12c+/23ai, V$LOG.ARCHIVED may show NO in some views
+V$ARCHIVED_LOG and V$LOG_HISTORY prove archival in ARCHIVELOG mode.
+
+ SEQUENCE# FIRST_TIME          NEXT_TIME           NAME
+---------- ------------------- ------------------- ------------------------------------------------------------------------
+        13 2026-12-26 11:18:03 2026-12-26 11:18:10 /opt/oracle/product/23ai/dbhomeFree/dbs/arch1_13_1242671525.dbf
+        14 2026-12-26 11:18:10 2026-12-26 11:24:04 /opt/oracle/product/23ai/dbhomeFree/dbs/arch1_14_1242671525.dbf
+        15 2026-12-26 11:24:04 2026-12-26 11:27:53 /opt/oracle/product/23ai/dbhomeFree/dbs/arch1_15_1242671525.dbf
+        16 2026-12-26 11:27:53 2026-12-26 11:28:55 /opt/oracle/product/23ai/dbhomeFree/dbs/arch1_16_1242671525.dbf
+        17 2026-12-26 11:28:55 2026-12-26 11:33:35 /opt/oracle/product/23ai/dbhomeFree/dbs/arch1_17_1242671525.dbf
+
+5 rows selected.
+
+
+[7] Recent log history (V$LOG_HISTORY - last 5 entries)
+
+ SEQUENCE# FIRST_CHANGE# NEXT_CHANGE# FIRST_TIME
+---------- ------------- ------------ -------------------
+        14       2290711      2292398 2026-12-26 11:18:10
+        15       2292398      2296034 2026-12-26 11:24:04
+        16       2296034      2297835 2026-12-26 11:27:53
+        17       2297835      2302677 2026-12-26 11:28:55
+        18       2302677      2304543 2026-12-26 11:33:35
+
+5 rows selected.
+
+
+A8 redo log switch complete.

@@ -1,0 +1,60 @@
+============================================================================
+A9 Precheck 2 - HOMEWORKU Segments by Tablespace and Directory Object
+============================================================================
+
+[1] All HOMEWORKU segments (expected: all rows in HOMEWORKTS only)
+
+SEGMENT_TYPE       TABLESPACE_NAME                SEGMENT_COUNT    SIZE_MB
+------------------ ------------------------------ ------------- ----------
+INDEX              HOMEWORKTS                                14        .88
+TABLE              HOMEWORKTS                                10        .63
+
+2 rows selected.
+
+
+[2] Count of HOMEWORKU segments outside HOMEWORKTS (expected: 0)
+
+SEGMENTS_OUTSIDE_HOMEWORKTS
+---------------------------
+                          0
+
+1 row selected.
+
+
+[3] Verify HOMEWORK_OTHER lives in USERS (NOT HOMEWORKTS)
+
+OWNER                                                                                                                            TABLESPACE_NAME                SEGMENT_COUNT
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ -------------
+HOMEWORK_OTHER                                                                                                                   USERS                                      4
+
+1 row selected.
+
+
+[4] Create/replace directory object HOMEWORK_BACKUP_DIR and grant to HOMEWORKU
+old   1: CREATE OR REPLACE DIRECTORY homework_backup_dir AS '^backup_dir'
+new   1: CREATE OR REPLACE DIRECTORY homework_backup_dir AS '/opt/oracle/backup/homeworku'
+
+Directory created.
+
+
+Grant succeeded.
+
+
+OWNER                                                                                                                            DIRECTORY_NAME           DIRECTORY_PATH
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------ ---------------------------------------------
+SYS                                                                                                                              HOMEWORK_BACKUP_DIR      /opt/oracle/backup/homeworku
+
+1 row selected.
+
+
+[5] Confirm directory privileges granted to HOMEWORKU
+
+GRANTEE                                                                                                                          DIRECTORY_NAME           PRIVILEGE
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------ ----------------------------------------
+HOMEWORKU                                                                                                                        HOMEWORK_BACKUP_DIR      READ
+HOMEWORKU                                                                                                                        HOMEWORK_BACKUP_DIR      WRITE
+
+2 rows selected.
+
+
+A9 precheck complete.

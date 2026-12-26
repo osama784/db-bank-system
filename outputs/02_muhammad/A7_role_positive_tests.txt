@@ -1,0 +1,80 @@
+============================================================================
+A7 - Role Proof Tests (POSITIVE CASES) as HOMEWORKU
+============================================================================
+
+[POS-1] Active roles in session (expected: HOMEWORK_ROLE)
+
+ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+HOMEWORK_ROLE
+
+1 row selected.
+
+
+[POS-2a] SELECT on homework_other.branch_targets (expected: 3 rows)
+
+ BRANCH_ID TARGET_AMOUNT NOTES
+---------- ------------- ----------------------------------------------------------------------------------------------------
+         1        500000 Branch 1 annual deposit target
+         2        350000 Branch 2 annual deposit target
+         3        420000 Branch 3 annual deposit target
+
+3 rows selected.
+
+
+[POS-2b] INSERT, UPDATE, DELETE on homework_other.branch_targets
+
+1 row created.
+
+
+1 row updated.
+
+
+ BRANCH_ID TARGET_AMOUNT NOTES
+---------- ------------- ----------------------------------------------------------------------------------------------------
+        99        125000 Role DML test row updated
+
+1 row selected.
+
+
+1 row deleted.
+
+
+Commit complete.
+
+
+[POS-2c] Verify branch_targets restored to 3 rows after DELETE
+
+ ROW_COUNT
+----------
+         3
+
+1 row selected.
+
+
+[POS-3] CREATE INDEX on own table ACCOUNT (schema owner privilege), then DROP
+
+Index created.
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------
+IX_ROLE_PROOF
+ACCOUNT                                                                                                                          VALID
+
+
+1 row selected.
+
+
+Index dropped.
+
+
+[POS-4] Verify DBMS_LOCK is executable directly (B11 helper grant)
+PASS: SYS.DBMS_LOCK.SLEEP(0.1) succeeded.
+
+PL/SQL procedure successfully completed.
+
+
+Positive tests complete.

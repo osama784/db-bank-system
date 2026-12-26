@@ -1,0 +1,39 @@
+;;; 
+Export: Release 23.0.0.0.0 - Production on Sat Dec 26 11:42:00 2026
+Version 23.9.0.25.07
+
+Copyright (c) 1982, 2025, Oracle and/or its affiliates.  All rights reserved.
+;;; 
+Connected to: Oracle Database 23ai Free Release 23.0.0.0.0 - Develop, Learn, and Run for Free
+Starting "SYSTEM"."SYS_EXPORT_SCHEMA_01":  system/********@//localhost:1521/FREEPDB1 SCHEMAS=HOMEWORKU DIRECTORY=HOMEWORK_BACKUP_DIR DUMPFILE=homeworku_%U.dmp LOGFILE=A9_datapump_export.log REUSE_DUMPFILES=YES 
+Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type SCHEMA_EXPORT/USER
+Processing object type SCHEMA_EXPORT/SYSTEM_GRANT
+Processing object type SCHEMA_EXPORT/ROLE_GRANT
+Processing object type SCHEMA_EXPORT/DEFAULT_ROLE
+Processing object type SCHEMA_EXPORT/TABLESPACE_QUOTA
+Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA/LOGREP
+Processing object type SCHEMA_EXPORT/TABLE/TABLE
+Processing object type SCHEMA_EXPORT/TABLE/COMMENT
+Processing object type SCHEMA_EXPORT/TABLE/IDENTITY_COLUMN
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/INDEX
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "HOMEWORKU"."SYS_EXPORT_SCHEMA_01"          284.1 KB    1561 rows
+. . exported "HOMEWORKU"."TRANSACTION"                    10.3 KB      15 rows
+. . exported "HOMEWORKU"."LOAN_PAYMENT"                    9.9 KB      12 rows
+. . exported "HOMEWORKU"."CARD"                              9 KB       6 rows
+. . exported "HOMEWORKU"."CUSTOMER"                        8.4 KB       6 rows
+. . exported "HOMEWORKU"."LOAN"                            8.1 KB       5 rows
+. . exported "HOMEWORKU"."ACCOUNT"                         7.8 KB      11 rows
+. . exported "HOMEWORKU"."EXTERNAL_CUSTOMER"               7.6 KB       3 rows
+. . exported "HOMEWORKU"."EMPLOYEE"                          7 KB       5 rows
+. . exported "HOMEWORKU"."BRANCH"                          6.6 KB       3 rows
+. . exported "HOMEWORKU"."CUSTOMER_ACCOUNT"                6.2 KB      13 rows
+Master table "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_SCHEMA_01 is:
+  /opt/oracle/backup/homeworku/homeworku_01.dmp
+Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Dec 26 11:46:52 2026 elapsed 0 00:04:42

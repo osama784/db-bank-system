@@ -1,0 +1,47 @@
+============================================================================
+B8 - Distinct Values (Cardinality) Check on Seed Data
+============================================================================
+
+COLUMN_REF                           CATEGORY             TOTAL_ROWS DISTINCT_VALUES
+------------------------------------ -------------------- ---------- ---------------
+TRANSACTION.TRANSACTION_TYPE         CANDIDATE (LOW)              15               3
+CARD.CARD_TYPE                       CANDIDATE (LOW)               6               3
+CARD.CARD_STATUS                     CANDIDATE (LOW)               6               3
+LOAN.APPROVAL_STATUS                 CANDIDATE (LOW)               5               2
+ACCOUNT.ACCOUNT_TYPE                 CANDIDATE (LOW)              11               3
+LOAN_PAYMENT.PAYMENT_STATUS          CANDIDATE (LOW)              12               2
+EMPLOYEE.POSITION                    CANDIDATE (LOW)               5               3
+ACCOUNT.ACCOUNT_NUMBER               NON-CANDIDATE (UNIQ)         11              11
+CARD.CARD_NUMBER                     NON-CANDIDATE (UNIQ)          6               6
+CUSTOMER.EMAIL                       NON-CANDIDATE (UNIQ)          6               6
+EXTERNAL_CUSTOMER.IBAN_NUMBER        NON-CANDIDATE (HIGH)          3               3
+
+11 rows selected.
+
+
+Distinct value breakdown for key candidate columns:
+
+COL               VAL                                                       CNT
+----------------- -------------------------------------------------- ----------
+ACCOUNT_TYPE      BUSINESS                                                    1
+ACCOUNT_TYPE      CHECKING                                                    5
+ACCOUNT_TYPE      SAVINGS                                                     5
+APPROVAL_STATUS   APPROVED                                                    4
+APPROVAL_STATUS   PENDING                                                     1
+CARD_STATUS       ACTIVE                                                      4
+CARD_STATUS       BLOCKED                                                     1
+CARD_STATUS       EXPIRED                                                     1
+CARD_TYPE         CREDIT                                                      2
+CARD_TYPE         DEBIT                                                       3
+CARD_TYPE         PREPAID                                                     1
+EMPLOYEE_POSITION LOAN_OFFICER                                                1
+EMPLOYEE_POSITION MANAGER                                                     2
+EMPLOYEE_POSITION TELLER                                                      2
+PAYMENT_STATUS    OVERDUE                                                     6
+PAYMENT_STATUS    PARTIAL                                                     6
+TRANSACTION_TYPE  DEPOSIT                                                     4
+TRANSACTION_TYPE  TRANSFER                                                    4
+TRANSACTION_TYPE  WITHDRAWAL                                                  7
+
+19 rows selected.
+
