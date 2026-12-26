@@ -1,0 +1,28 @@
+# ============================================================================
+# File        : sql/02_muhammad/06_rman_backup.rman
+# Owner       : Muhammad (Step 2 - Data, Security, Backup & Index Design)
+# Task        : A9 (Part 2) - Physical backup of tablespace HOMEWORKTS
+#               (all HOMEWORKU segments) with controlfile autobackup and log.
+# Run as      : RMAN connected to PDB FREEPDB1 (NOT CDB root!):
+#   docker exec -i oracle-bank rman target "sys/<SYS_PASSWORD>@//localhost:1521/FREEPDB1" \
+#     cmdfile=/work/sql/02_muhammad/06_rman_backup.rman \
+#     log=/work/outputs/02_muhammad/A9_rman_backup.log
+# Prereq      : Database in ARCHIVELOG mode (verified by 06_backup_precheck.sql).
+#               All HOMEWORKU segments live in HOMEWORKTS.
+# Note        : Stored PL/SQL source and view definitions live in SYSTEM/SYSAUX
+#               (data dictionary), not in HOMEWORKTS. Data Pump schema export
+#               (06_datapump_export.cmd) complements this by capturing every
+#               logical object of HOMEWORKU. In production DR, run:
+#               BACKUP DATABASE PLUS ARCHIVELOG;
+#               NOTE: CONFIGURE CONTROLFILE AUTOBACKUP ON is CDB-level; if
+#               RMAN raises RMAN-01009/ORA-65040 connected to a PDB, run that
+#               one CONFIGURE line connected to the CDB root (rman target /).
+# ============================================================================
+
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+
+BACKUP AS COMPRESSED BACKUPSET TABLESPACE HOMEWORKTS;
+
+LIST BACKUP OF TABLESPACE HOMEWORKTS SUMMARY;
+
+REPORT SCHEMA;
