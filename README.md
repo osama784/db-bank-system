@@ -30,8 +30,8 @@ sql/04_yassin/        loans PL/SQL + risk report
 sql/05_amjad/         audit log, tuning, monitoring
 outputs/<NN>_<name>/  captured outputs (spool .txt + rendered .png figures)
 report-sections/      Arabic draft per member
-handoff/              handoff notes (G1…G5)
-report/               final Arabic report (DOCX + PDF + assets)
+handoff/              handoff notes (G1…G6)
+report/               final Arabic report (DOCX + PDF + build/TOC/QA pipeline + content + assets)
 ```
 
 ## Environment
@@ -50,8 +50,9 @@ report/               final Arabic report (DOCX + PDF + assets)
 | 3 | Alaa | G3 — accounts PL/SQL + deadlock | ✅ Done (2026-12-26) — see `handoff/03-alaa-DONE.md` |
 | 4 | Yassin | G4 — loans PL/SQL + risk report | ✅ Done (2026-12-26) — see `handoff/04-yassin-DONE.md` |
 | 5 | Amjad | G5 — audit + tuning + monitoring | ✅ Done (2026-12-26) — see `handoff/05-amjad-DONE.md` |
-| 6 | Osama | G6 — final rebuild + Arabic report | 🔨 Code merged to `main` and clean rebuild verified (2026-12-26); Arabic report pending — see `handoff/06-osama-REPORT-HANDOFF.md` |
+| 6 | Osama | G6 — final rebuild + Arabic report | ✅ Done (2026-12-27) — final Arabic report DOCX + PDF (214 pages) in `report/`, verified by `report/qa_report.py` (10/10 PASS) and full 214-page visual review; see `handoff/06-osama-G6-DONE.md` |
 
 ## How to run
 
-See `sql/00_INSTALL_RUNBOOK.md` (Docker run command, connect strings, exact rebuild order) and each member's handoff note in `handoff/`.
+- **Database rebuild**: See `sql/00_INSTALL_RUNBOOK.md` (Docker run command, connect strings, exact rebuild order) and each member's handoff note in `handoff/`.
+- **Report pipeline**: `report/content/*.md` → `python report/build_report.py` → `powershell -NoProfile -ExecutionPolicy Bypass -File report\export_pdf.ps1` (runs `report/fix_toc.py` for RTL TOC) → `python report/qa_report.py`.

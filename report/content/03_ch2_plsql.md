@@ -2,29 +2,29 @@
 
 يعرض هذا الفصل المهام الست الأولى من الجزء الثاني (B1–B6): دالة صافي رصيد العميل، وإجراء التحويل الداخلي، وإجراء الدفع بالبطاقة؛ ثم قادح ترحيل دفعة القرض والمنظور المركب بقادح `INSTEAD OF`؛ ثم سجل التدقيق JSON لكل الجداول. جميع الوحدات البرمجية نُفِّذت فعلياً على قاعدة البيانات، وتجميعها `VALID` مع خلو `USER_ERRORS` كما يبيّن {{REF:tbl-b-compile}}. **قاعدة ذهبية التزمت بها كل الوحدات:** لا يوجد `COMMIT` ولا `ROLLBACK` داخل أي دالة أو إجراء أو قادح؛ التحكم بالمعاملات مسؤولية المستدعي وحده (D8)، فأي خطأ يترك معاملة المستدعي سليمة ولا يغيّر رصيداً ولا يضيف حركة أو دفعة.
 
-{{TCAP:tbl-b-ch2-map|مهام الفصل الثاني: الكائنات البرمجية والملفات والمخرجات الحقيقية.}}
-| المهمة | الكائن البرمجي | ملف الكود | المخرجات المرجعية |
-| --- | --- | --- | --- |
-| B1 | `F_CUSTOMER_NET_BALANCE` | `08_accounts_plsql.sql`، `08_accounts_tests.sql` | `B1_net_balance.txt` |
-| B2 | `P_TRANSFER_FUNDS` | `08_accounts_plsql.sql` | `B2_transfer_tests.txt` |
-| B3 | `P_CARD_PAYMENT` + `TRG_TXN_CARD_CHECK` | `08_accounts_plsql.sql` | `B3_card_tests.txt` |
-| B4 | `TRG_LOAN_PAYMENT_BI` | `10_loans_plsql.sql` | `B4_B5_compile.txt`، `B4_loan_payment_tests.txt` |
-| B5 | `V_CUSTOMER_LOAN_PAYMENTS` + `TRG_V_CLP_INS` | `10_loans_plsql.sql` | `B5_view_tests.txt` |
-| B6 | `AUDIT_LOG` + 10 قوادح `TRG_AUDIT_*` | `12_audit_log.sql`، `12_audit_tests.sql` | `B6_compile.txt`، `B6_account_demo.txt`، `B6_business_flow.txt` |
+{{TCAP:tbl-b-ch2-map|مهام الفصل الثاني: الكائنات البرمجية التي تغطيها كل مهمة.}}
+| المهمة | الكائن البرمجي |
+| --- | --- |
+| B1 | `F_CUSTOMER_NET_BALANCE` |
+| B2 | `P_TRANSFER_FUNDS` |
+| B3 | `P_CARD_PAYMENT` + `TRG_TXN_CARD_CHECK` |
+| B4 | `TRG_LOAN_PAYMENT_BI` |
+| B5 | `V_CUSTOMER_LOAN_PAYMENTS` + `TRG_V_CLP_INS` |
+| B6 | `AUDIT_LOG` + 10 قوادح `TRG_AUDIT_*` |
 
 {{TCAP:tbl-b-compile|نتيجة تجميع كل وحدات الفصل الثاني على قاعدة البيانات الحقيقية (VALID مع USER_ERRORS فارغ).}}
-| الوحدة | النوع | الحالة | المخرج |
-|---|---|---|---|
-| `F_CUSTOMER_NET_BALANCE` | FUNCTION | `VALID` | `B0_compile.txt` |
-| `P_TRANSFER_FUNDS` | PROCEDURE | `VALID` | `B0_compile.txt` |
-| `P_CARD_PAYMENT` | PROCEDURE | `VALID` | `B0_compile.txt` |
-| `TRG_TXN_CARD_CHECK` | TRIGGER | `VALID` | `B0_compile.txt` |
-| `TRG_LOAN_PAYMENT_BI` | TRIGGER | `VALID` | `B4_B5_compile.txt` |
-| `V_CUSTOMER_LOAN_PAYMENTS` | VIEW | `VALID` | `B4_B5_compile.txt` |
-| `TRG_V_CLP_INS` | TRIGGER (INSTEAD OF) | `VALID` | `B4_B5_compile.txt` |
-| `AUDIT_LOG` + 10 قوادح `TRG_AUDIT_*` | TABLE + 10 TRIGGERS | `ENABLED` / `VALID` | `B6_compile.txt` |
+| الوحدة | النوع | الحالة |
+| --- | --- | --- |
+| `F_CUSTOMER_NET_BALANCE` | FUNCTION | `VALID` |
+| `P_TRANSFER_FUNDS` | PROCEDURE | `VALID` |
+| `P_CARD_PAYMENT` | PROCEDURE | `VALID` |
+| `TRG_TXN_CARD_CHECK` | TRIGGER | `VALID` |
+| `TRG_LOAN_PAYMENT_BI` | TRIGGER | `VALID` |
+| `V_CUSTOMER_LOAN_PAYMENTS` | VIEW | `VALID` |
+| `TRG_V_CLP_INS` | TRIGGER (INSTEAD OF) | `VALID` |
+| `AUDIT_LOG` + 10 قوادح `TRG_AUDIT_*` | TABLE + 10 TRIGGERS | `ENABLED` / `VALID` |
 
-{{FIG:fig-b0|outputs/03_alaa/B0_compile.png|مخرجات تجميع وحدات الحسابات (B1–B3): الكائنات الأربعة VALID وUSER_ERRORS فارغ (`outputs/03_alaa/B0_compile.txt`).}}
+{{FIG:fig-b0|outputs/03_alaa/B0_compile.png|مخرجات تجميع وحدات الحسابات (B1–B3): الكائنات الأربعة VALID وUSER_ERRORS فارغ.}}
 
 ## B1 — دالة صافي رصيد العميل `F_CUSTOMER_NET_BALANCE`
 
@@ -43,15 +43,15 @@
 - المتبقي لكل قرض معتمد هو `Remaining_Balance` في أحدث دفعة (`Payment_Date DESC, Payment_ID DESC`)، وإن لم توجد دفعات فالمتبقي = `Loan_Amount` كاملاً (D2).
 - الناتج يُقرَّب إلى منزلتين: `ROUND(assets - debt, 2)`. والدالة للقراءة فقط حتى يمكن استدعاؤها من جملة `SELECT`، ولو استُدعيت لعميل بلا حسابات (حالة دفاعية غير موجودة في البيانات بسبب D15) تعيد صفراً للأصول.
 
-**الكود (`sql/03_alaa/08_accounts_plsql.sql` — جسم الدالة `F_CUSTOMER_NET_BALANCE`):**
+**الكود (جسم الدالة `F_CUSTOMER_NET_BALANCE`):**
 
-{{CODE:code-b1-fn|sql/03_alaa/08_accounts_plsql.sql|27|79|الدالة F_CUSTOMER_NET_BALANCE: حساب الأصول المرجّحة وطرح ديون القروض المعتمدة — `sql/03_alaa/08_accounts_plsql.sql`}}
+{{CODE:code-b1-fn|sql/03_alaa/08_accounts_plsql.sql|27|79|الدالة F_CUSTOMER_NET_BALANCE: حساب الأصول المرجّحة وطرح ديون القروض المعتمدة}}
 
-**الكود (`sql/03_alaa/08_accounts_tests.sql` — الاستعلام المطلوب واستدعاء عميل واحد واختبار الخطأ `-20001`):**
+**الكود (الاستعلام المطلوب واستدعاء عميل واحد واختبار الخطأ `-20001`):**
 
-{{CODE:code-b1-q|sql/03_alaa/08_accounts_tests.sql|33|61|استدعاء الدالة في استعلام يعيد رقم العميل واسمه ورصيده، واختبار العميل غير الموجود (ORA-20001) — `sql/03_alaa/08_accounts_tests.sql`}}
+{{CODE:code-b1-q|sql/03_alaa/08_accounts_tests.sql|33|61|استدعاء الدالة في استعلام يعيد رقم العميل واسمه ورصيده، واختبار العميل غير الموجود (ORA-20001)}}
 
-**النتائج الفعلية على البيانات التجريبية النظيفة (`outputs/03_alaa/B1_net_balance.txt`):**
+**النتائج الفعلية على البيانات التجريبية النظيفة:**
 
 {{TCAP:tbl-b1|نتائج B1 الفعلية للعملاء الستة على البذرة: الأصول المرجّحة، الدين المعتمد، وصافي الرصيد.}}
 | Customer_ID | Full_Name | الأصول المرجّحة | الدين المعتمد | Net_Balance |
@@ -67,7 +67,7 @@
 - اختبار العميل غير الموجود `9999` التقط الرسالة: `ORA-20001: Customer not found: 9999`.
 - حالات حدّية يغطيها الاختبار: الحسابات المشتركة، عميل بلا قرض، قرض معلّق مستبعد، وعميل ديونه أكبر من أصوله (العميل 2 رصيده سالب). يُلتقط خرج B1 **قبل** أي اختبار يعدّل الأرصدة أو دفعات القروض.
 
-{{FIG:fig-b1|outputs/03_alaa/B1_net_balance.png|مخرجات B1 — صافي أرصدة العملاء الستة والاستدعاء الفردي واختبار ORA-20001 (`outputs/03_alaa/B1_net_balance.txt`).}}
+{{FIG:fig-b1|outputs/03_alaa/B1_net_balance.png|مخرجات B1 — صافي أرصدة العملاء الستة والاستدعاء الفردي واختبار ORA-20001.}}
 
 ## B2 — إجراء التحويل الداخلي `P_TRANSFER_FUNDS`
 
@@ -87,11 +87,11 @@
 
 **لماذا القفل بترتيب رقم الحساب وليس بترتيب الاستدعاء؟** نص السؤال يطلب قفل سجل المرسل، والإجراء ما زال يقفل صف المرسل **وصف المستقبل**، لكنه يحصل على القفلين بترتيب ثابت (الأصغر أولاً). لو قفلت كل جلسة المرسل ثم المستقبل، لأمكن أن ينشأ انتظار دائري بين تحويلين متعاكسين (`101→102` و`102→101`). هذا هو جوهر المهمة B11. قفل المستقبل أيضاً يمنع ضياع الإيداع أمام تعديل متزامن على صف المستقبل. وتوجد حماية إضافية على مستوى الجدول: القيد `CK_ACCOUNT_BALANCE` يرفض أي رصيد سالب حتى لو حدث خطأ برمجي، والقيد `CK_TXN_ACCOUNTS` يضمن أن التحويل له طرفان مختلفان.
 
-**الكود (`sql/03_alaa/08_accounts_plsql.sql` — الإجراء `P_TRANSFER_FUNDS`):**
+**الكود (الإجراء `P_TRANSFER_FUNDS`):**
 
-{{CODE:code-b2|sql/03_alaa/08_accounts_plsql.sql|81|187|الإجراء P_TRANSFER_FUNDS: التحقق ثم القفل بترتيب تصاعدي ثم الخصم والإيداع وتسجيل الحركة — `sql/03_alaa/08_accounts_plsql.sql`}}
+{{CODE:code-b2|sql/03_alaa/08_accounts_plsql.sql|81|187|الإجراء P_TRANSFER_FUNDS: التحقق ثم القفل بترتيب تصاعدي ثم الخصم والإيداع وتسجيل الحركة}}
 
-**نتائج الاختبارات (`sql/03_alaa/08_accounts_tests.sql` ← `outputs/03_alaa/B2_transfer_tests.txt`):**
+**نتائج الاختبارات:**
 
 {{TCAP:tbl-b2|نتائج اختبارات B2 الفعلية: حالة النجاح (داخل Savepoint ثم Rollback) وحالات الرفض السبع.}}
 | الحالة | المدخلات | النتيجة الفعلية |
@@ -105,7 +105,7 @@
 | بعد كل الحالات السلبية | — | الأرصدة كما هي (101=25000، 102=8000)، عدد الحركات 15 قبل وبعد، وأكبر معرّف 15 |
 | حماية القيد | `UPDATE account SET balance = -1` | `ORA-02290: check constraint (HOMEWORKU.CK_ACCOUNT_BALANCE) violated` |
 
-{{FIG:fig-b2|outputs/03_alaa/B2_transfer_tests.png|مخرجات B2 الكاملة: التحويل الناجح 500 ثم حالات الرفض -20010… -20014 وحماية القيد CK_ACCOUNT_BALANCE (`outputs/03_alaa/B2_transfer_tests.txt`).}}
+{{FIG:fig-b2|outputs/03_alaa/B2_transfer_tests.png|مخرجات B2 الكاملة: التحويل الناجح 500 ثم حالات الرفض -20010… -20014 وحماية القيد CK_ACCOUNT_BALANCE.}}
 
 ## B3 — إجراء معاملة البطاقة `P_CARD_PAYMENT`
 
@@ -136,15 +136,15 @@
 | 4 | `4111222233334444` | `456` | 106 | `BLOCKED` | 2028-06-30 |
 | 5 | `4111222233334445` | `567` | 106 | `EXPIRED` | 2023-12-31 |
 
-**الكود (`sql/03_alaa/08_accounts_plsql.sql` — الإجراء `P_CARD_PAYMENT`):**
+**الكود (الإجراء `P_CARD_PAYMENT`):**
 
-{{CODE:code-b3|sql/03_alaa/08_accounts_plsql.sql|189|289|الإجراء P_CARD_PAYMENT: التحقق من المبلغ والبطاقة وCVV والصلاحية والحالة والتوافق مع الحساب ثم الخصم والتسجيل — `sql/03_alaa/08_accounts_plsql.sql`}}
+{{CODE:code-b3|sql/03_alaa/08_accounts_plsql.sql|189|289|الإجراء P_CARD_PAYMENT: التحقق من المبلغ والبطاقة وCVV والصلاحية والحالة والتوافق مع الحساب ثم الخصم والتسجيل}}
 
-**الكود (`sql/03_alaa/08_accounts_plsql.sql` — القادح الاحتياطي `TRG_TXN_CARD_CHECK`):**
+**الكود (القادح الاحتياطي `TRG_TXN_CARD_CHECK`):**
 
-{{CODE:code-b3-trg|sql/03_alaa/08_accounts_plsql.sql|291|330|القادح الاحتياطي TRG_TXN_CARD_CHECK على TRANSACTION عند وجود Card_ID — `sql/03_alaa/08_accounts_plsql.sql`}}
+{{CODE:code-b3-trg|sql/03_alaa/08_accounts_plsql.sql|291|330|القادح الاحتياطي TRG_TXN_CARD_CHECK على TRANSACTION عند وجود Card_ID}}
 
-**نتائج الاختبارات (`outputs/03_alaa/B3_card_tests.txt`):**
+**نتائج الاختبارات:**
 
 {{TCAP:tbl-b3|نتائج اختبارات B3 الفعلية: الدفع الناجح بالبطاقة 1 وحالات الرفض السبع.}}
 | الحالة | المدخلات | النتيجة الفعلية |
@@ -159,7 +159,7 @@
 | رفض | مبلغ 0 | `ORA-20010: Invalid payment amount: 0` |
 | بعد كل الحالات السلبية | — | الأرصدة كما هي (101=25000، 102=8000، 106=2300)، وعدد الحركات 15 قبل وبعد |
 
-{{FIG:fig-b3|outputs/03_alaa/B3_card_tests.png|مخرجات B3 الكاملة: بطاقات البذور، الدفع الناجح 120، وحالات الرفض -20015… -20019 و-20013 و-20010 (`outputs/03_alaa/B3_card_tests.txt`).}}
+{{FIG:fig-b3|outputs/03_alaa/B3_card_tests.png|مخرجات B3 الكاملة: بطاقات البذور، الدفع الناجح 120، وحالات الرفض -20015… -20019 و-20013 و-20010.}}
 
 **أكواد الأخطاء المستخدمة في B1–B3:** `-20001` (العميل غير موجود)، `-20010` (المبلغ غير صالح)، `-20011` (الحسابان متطابقان)، `-20012` (المرسل غير موجود)، `-20013` (الرصيد غير كافٍ)، `-20014` (المستقبل غير موجود)، `-20015` (البطاقة غير موجودة)، `-20016` (CVV خاطئ)، `-20017` (البطاقة منتهية)، `-20018` (الحالة ليست ACTIVE)، `-20019` (البطاقة لا تطابق الحساب أو صاحبها لا يملكه).
 
@@ -185,11 +185,11 @@
 
 **لماذا يجوز قراءة `LOAN_PAYMENT` داخل القادح؟** قيد الجدول المتحوّل `ORA-04091` يظهر عندما يقرأ قادح صفّي جدوله أثناء تعديل متعدد الصفوف مثل `INSERT ... SELECT`؛ المشروع يُدخل الدفعات صفاً صفاً بـ `INSERT ... VALUES` فقط (D13)، وكذلك قادح المنظور يُدخل صفاً واحداً، لذلك يسمح Oracle بالقراءة. **غرامة التأخير** تُسجَّل في `Late_Fee` ولا تُخصم من الحساب؛ المخصوم هو `Payment_Amount` فقط.
 
-**الكود (`sql/04_yassin/10_loans_plsql.sql` — القادح `TRG_LOAN_PAYMENT_BI`):**
+**الكود (القادح `TRG_LOAN_PAYMENT_BI`):**
 
-{{CODE:code-b4|sql/04_yassin/10_loans_plsql.sql|24|150|القادح TRG_LOAN_PAYMENT_BI: التحقق وحساب المتبقي والحالة وخصم الدفعة من الحساب — `sql/04_yassin/10_loans_plsql.sql`}}
+{{CODE:code-b4|sql/04_yassin/10_loans_plsql.sql|24|150|القادح TRG_LOAN_PAYMENT_BI: التحقق وحساب المتبقي والحالة وخصم الدفعة من الحساب}}
 
-**نتيجة الاختبار الفعلي على البذرة ثم `ROLLBACK` (`outputs/04_yassin/B4_loan_payment_tests.txt`):**
+**نتيجة الاختبار الفعلي على البذرة ثم `ROLLBACK`:**
 
 {{TCAP:tbl-b4|نتائج اختبارات B4 الفعلية: الدفعات الثلاث الناجحة على القرض 1 وحالات الرفض -20020… -20026.}}
 | الاختبار | النتيجة الفعلية |
@@ -207,9 +207,9 @@
 
 أرقام `Payment_ID` أكبر من 1000 لأن عمود الهوية يتبع التسلسل بعد محاولات سابقة (المعرّفات 1016، 1017، 1020 في اللقطة القانونية)؛ الشرط المطلوب هو `Payment_ID ≥ 1000` وليس رقماً بعينه. اختبار ملكية الحساب نُفِّذ والمتبقي 7200 حتى لا يسبقه فحص تجاوز المتبقي بعد تصفير القرض 1. بعد الاختبارات نُفِّذ `ROLLBACK` فعادت البذرة (12 دفعة، 101=25000، 102=8000).
 
-{{FIG:fig-b4-compile|outputs/04_yassin/B4_B5_compile.png|مخرجات تجميع وحدات القروض (B4/B5): القادح والمنظور وقادح INSTEAD OF كلها VALID وتعريف المنظور وحالة القوادح (`outputs/04_yassin/B4_B5_compile.txt`).}}
+{{FIG:fig-b4-compile|outputs/04_yassin/B4_B5_compile.png|مخرجات تجميع وحدات القروض (B4/B5): القادح والمنظور وقادح INSTEAD OF كلها VALID وتعريف المنظور وحالة القوادح.}}
 
-{{FIG:fig-b4-tests|outputs/04_yassin/B4_loan_payment_tests.png|مخرجات اختبارات B4 الكاملة: الدفعات 1016/1017/1020 والأرصدة 24500/24200/17000 ورفض الحالات -20020… -20026 (`outputs/04_yassin/B4_loan_payment_tests.txt`).}}
+{{FIG:fig-b4-tests|outputs/04_yassin/B4_loan_payment_tests.png|مخرجات اختبارات B4 الكاملة: الدفعات 1016/1017/1020 والأرصدة 24500/24200/17000 ورفض الحالات -20020… -20026.}}
 
 ## B5 — المنظور المركب وقادح `INSTEAD OF`
 
@@ -223,9 +223,9 @@
 
 المنظور ناتج عن ربط ثلاثة جداول، لذلك ليس قابلاً للتحديث تلقائياً؛ ولهذا لزم قادح `INSTEAD OF`. والمنظور ربط داخلي، لذلك القرض 5 الذي لا دفعات له يظهر بـ 0 صفوف في المنظور قبل أي إدخال (وهذا متوقع ومُتحقَّق منه). بمجرد إدخال دفعة عبر المنظور، يمرّر القادح الصف إلى `LOAN_PAYMENT` فيعمل قادح B4 ويحسب المتبقي والحالة ويخصم المبلغ من الحساب مرة واحدة.
 
-**الكود (`sql/04_yassin/10_loans_plsql.sql` — المنظور `V_CUSTOMER_LOAN_PAYMENTS` وقادح `TRG_V_CLP_INS`):**
+**الكود (المنظور `V_CUSTOMER_LOAN_PAYMENTS` وقادح `TRG_V_CLP_INS`):**
 
-{{CODE:code-b5|sql/04_yassin/10_loans_plsql.sql|152|187|المنظور المركب V_CUSTOMER_LOAN_PAYMENTS وقادح INSTEAD OF INSERT — `sql/04_yassin/10_loans_plsql.sql`}}
+{{CODE:code-b5|sql/04_yassin/10_loans_plsql.sql|152|187|المنظور المركب V_CUSTOMER_LOAN_PAYMENTS وقادح INSTEAD OF INSERT}}
 
 **نتيجة الاختبار الفعلي (بعد اختبارات B4، والقرض 3 ما زال متبقيه 16000 والحساب 102 = 8000، ثم `ROLLBACK`):**
 
@@ -242,7 +242,7 @@
 
 قيم `Payment_ID` هنا (1027 ثم 1028 في اللقطة القانونية) تعتمد على حالة التسلسل وقت التشغيل؛ الشرط هو `Payment_ID ≥ 1000`. كما يلاحظ أن الحساب 102 خُصم منه 1000 لكل دفعة فقط (لا 2000) وهذا يثبت عدم ازدواج الخصم بين القادحين.
 
-{{FIG:fig-b5-tests|outputs/04_yassin/B5_view_tests.png|مخرجات B5 الكاملة: تعريف المنظور، حالة القادحين، إدخالا 1000 عبر المنظور والنتائج 15000 ثم 14000 والحساب 7000 ثم 6000، وحالات الرفض، ثم ROLLBACK (`outputs/04_yassin/B5_view_tests.txt`).}}
+{{FIG:fig-b5-tests|outputs/04_yassin/B5_view_tests.png|مخرجات B5 الكاملة: تعريف المنظور، حالة القادحين، إدخالا 1000 عبر المنظور والنتائج 15000 ثم 14000 والحساب 7000 ثم 6000، وحالات الرفض، ثم ROLLBACK.}}
 
 **أكواد الأخطاء المستخدمة في B4–B5:** `-20020` (القرض غير موجود أو غير معتمد)، `-20021` (العميل لا يطابق صاحب القرض)، `-20022` (الحساب غير موجود أو لا يملكه العميل)، `-20023` (رصيد الحساب غير كافٍ)، `-20024` (الدفعة تتجاوز المتبقي)، `-20025` (تاريخ الدفعة أقدم من آخر دفعة للقرض)، `-20026` (مبلغ الدفعة غير صالح).
 
@@ -258,26 +258,26 @@
 - لا يوجد `COMMIT` داخل القادح: صف التدقيق جزء من معاملة الـ DML نفسها، فإن تراجعت العملية تراجع صف التدقيق معها (تدقيق معاملاتي).
 - **ملاحظة إصدار (Oracle 23.9 في هذه الحاوية):** إسناد `JSON_OBJECT(... RETURNING CLOB)` مباشرة إلى متغير PL/SQL يرفع `PLS-00684`. لذلك بُني الـ JSON بـ `SELECT JSON_OBJECT(... NULL ON NULL RETURNING CLOB) INTO ... FROM dual` مع الإبقاء على `RETURNING CLOB` و`NULL ON NULL`.
 
-**الكود (`sql/05_amjad/12_audit_log.sql` — إنشاء الجدول `AUDIT_LOG`):**
+**الكود (إنشاء الجدول `AUDIT_LOG`):**
 
-{{CODE:code-b6-ddl|sql/05_amjad/12_audit_log.sql|25|50|إنشاء جدول AUDIT_LOG بقيوده (هوية من 1، نوع العملية، التاريخ، المستخدم، القيم JSON) — `sql/05_amjad/12_audit_log.sql`}}
+{{CODE:code-b6-ddl|sql/05_amjad/12_audit_log.sql|25|50|إنشاء جدول AUDIT_LOG بقيوده (هوية من 1، نوع العملية، التاريخ، المستخدم، القيم JSON)}}
 
-**الكود (`sql/05_amjad/12_audit_log.sql` — مثال كامل: `TRG_AUDIT_ACCOUNT`؛ والقوادح التسعة الأخرى مماثلة)**:
+**الكود (مثال كامل: `TRG_AUDIT_ACCOUNT`؛ والقوادح التسعة الأخرى مماثلة):**
 
-{{CODE:code-b6-trg|sql/05_amjad/12_audit_log.sql|264|317|القادح TRG_AUDIT_ACCOUNT كمثال كامل: بناء JSON للقيم القديمة والجديدة وإدراج صف التدقيق — `sql/05_amjad/12_audit_log.sql` (القوادح التسعة الأخرى في الملحق أ)}}
+{{CODE:code-b6-trg|sql/05_amjad/12_audit_log.sql|264|317|القادح TRG_AUDIT_ACCOUNT كمثال كامل: بناء JSON للقيم القديمة والجديدة وإدراج صف التدقيق (القوادح التسعة الأخرى في الملحق أ)}}
 
 **النتائج الفعلية:**
-- **مثال الحسابات (`B6_account_demo.txt`):** إدراج الحساب `901` ولّد `Account_ID = 1000` → صف `Audit_ID = 1` نوعه `INSERT`، القيمة القديمة فارغة، والجديدة JSON فيها `"BALANCE": 1000` و`"ACCOUNT_NUMBER": "901"` والمستخدم `HOMEWORKU`. ثم تحديث الرصيد `+250` → صف `Audit_ID = 2` نوعه `UPDATE` بالقديم `1000` والجديد `1250`. ثم حذف الحساب → صف `Audit_ID = 3` نوعه `DELETE` بالقديم فقط (`1250`) والجديد فارغ. عُرض JSON منسّقاً بـ `JSON_QUERY(... PRETTY)`.
-- **تغطية مسارات العمل (`B6_business_flow.txt`، ثم `ROLLBACK`):** تحويل 100 من 101 إلى 102 سجّل تحديثي `ACCOUNT` (25000←24900 و8000←8100) وإدراج `TRANSACTION` (Audit_ID 4–6). ثم دفعة 500 عبر المنظور المركب سجّلت `LOAN_PAYMENT` بالمتبقي النهائي `15500` والحالة `PARTIAL` (Audit_ID 8) بعد قادح B4، وتحديث رصيد 102 من 8100 إلى 7600 (Audit_ID 7). بعد `ROLLBACK` اختفت صفوف هذا المسار من `AUDIT_LOG` لأن التدقيق معاملاتي، وبقيت صفوف الحساب الثلاثة المثبَّتة فقط.
+- **مثال الحسابات:** إدراج الحساب `901` ولّد `Account_ID = 1000` → صف `Audit_ID = 1` نوعه `INSERT`، القيمة القديمة فارغة، والجديدة JSON فيها `"BALANCE": 1000` و`"ACCOUNT_NUMBER": "901"` والمستخدم `HOMEWORKU`. ثم تحديث الرصيد `+250` → صف `Audit_ID = 2` نوعه `UPDATE` بالقديم `1000` والجديد `1250`. ثم حذف الحساب → صف `Audit_ID = 3` نوعه `DELETE` بالقديم فقط (`1250`) والجديد فارغ. عُرض JSON منسّقاً بـ `JSON_QUERY(... PRETTY)`.
+- **تغطية مسارات العمل:** تحويل 100 من 101 إلى 102 سجّل تحديثي `ACCOUNT` (25000←24900 و8000←8100) وإدراج `TRANSACTION` (Audit_ID 4–6). ثم دفعة 500 عبر المنظور المركب سجّلت `LOAN_PAYMENT` بالمتبقي النهائي `15500` والحالة `PARTIAL` (Audit_ID 8) بعد قادح B4، وتحديث رصيد 102 من 8100 إلى 7600 (Audit_ID 7). بعد `ROLLBACK` اختفت صفوف هذا المسار من `AUDIT_LOG` لأن التدقيق معاملاتي، وبقيت صفوف الحساب الثلاثة المثبَّتة فقط.
 
-{{TCAP:tbl-b6-demo|مثال التدقيق على جدول الحسابات: الصفوف الثلاثة المثبَّتة في AUDIT_LOG (Audit_ID 1–3) من B6_account_demo.txt.}}
+{{TCAP:tbl-b6-demo|مثال التدقيق على جدول الحسابات: الصفوف الثلاثة المثبَّتة في AUDIT_LOG (Audit_ID 1–3).}}
 | Audit_ID | العملية | Record_ID | المستخدم | القديم (BALANCE) | الجديد (BALANCE) | ملاحظة |
 |---:|---|---|---|---:|---:|---|
 | 1 | `INSERT` | 1000 | `HOMEWORKU` | — | 1000 | الحساب التجريبي `901` (SAVINGS، الفرع 1) |
 | 2 | `UPDATE` | 1000 | `HOMEWORKU` | 1000 | 1250 | تحديث الرصيد +250 |
 | 3 | `DELETE` | 1000 | `HOMEWORKU` | 1250 | — | حذف الحساب التجريبي |
 
-{{TCAP:tbl-b6-flow|تغطية مسار العمل في B6_business_flow.txt: صفوف التدقيق 4–8 الناتجة عن تحويل 100 ثم دفعة قرض 500 عبر المنظور (ثم ROLLBACK).}}
+{{TCAP:tbl-b6-flow|تغطية مسار العمل: صفوف التدقيق 4–8 الناتجة عن تحويل 100 ثم دفعة قرض 500 عبر المنظور (ثم ROLLBACK).}}
 | Audit_ID | الجدول | العملية | Record_ID | القيمة القديمة | القيمة الجديدة |
 |---:|---|---|---|---|---|
 | 4 | `ACCOUNT` | `UPDATE` | 101 | `BALANCE` = 25000 | `BALANCE` = 24900 |
@@ -286,9 +286,9 @@
 | 7 | `ACCOUNT` | `UPDATE` | 102 | `BALANCE` = 8100 | `BALANCE` = 7600 |
 | 8 | `LOAN_PAYMENT` | `INSERT` | 1032 | — | `REMAINING_BALANCE` = 15500، `PAYMENT_STATUS` = PARTIAL |
 
-{{FIG:fig-b6-compile|outputs/05_amjad/B6_compile.png|مخرجات B6 — إنشاء AUDIT_LOG والقوادح العشرة كلها ENABLED وUSER_ERRORS فارغ (`outputs/05_amjad/B6_compile.txt`).}}
+{{FIG:fig-b6-compile|outputs/05_amjad/B6_compile.png|مخرجات B6 — إنشاء AUDIT_LOG والقوادح العشرة كلها ENABLED وUSER_ERRORS فارغ.}}
 
-{{FIG:fig-b6-demo|outputs/05_amjad/B6_account_demo.png|مخرجات B6 — مثال الحسابات: INSERT/UPDATE/DELETE مع JSON المنسّق للقيم القديمة والجديدة (`outputs/05_amjad/B6_account_demo.txt`).}}
+{{FIG:fig-b6-demo|outputs/05_amjad/B6_account_demo.png|مخرجات B6 — مثال الحسابات: INSERT/UPDATE/DELETE مع JSON المنسّق للقيم القديمة والجديدة.}}
 
-{{FIG:fig-b6-flow|outputs/05_amjad/B6_business_flow.png|مخرجات B6 — تغطية مسار التحويل 100 ودفعة القرض 500 عبر المنظور وصفوف التدقيق 4–8 ثم ROLLBACK (`outputs/05_amjad/B6_business_flow.txt`).}}
+{{FIG:fig-b6-flow|outputs/05_amjad/B6_business_flow.png|مخرجات B6 — تغطية مسار التحويل 100 ودفعة القرض 500 عبر المنظور وصفوف التدقيق 4–8 ثم ROLLBACK.}}
 

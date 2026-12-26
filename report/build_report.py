@@ -1017,7 +1017,9 @@ def render_cover(doc):
     def cover_par(text, size, color="1E2430", bold=False, font=FONT_BODY, space_before=0, space_after=2,
                   align=WD_ALIGN_PARAGRAPH.CENTER, line=1.08):
         p = doc.add_paragraph()
-        norm_par(p, bidi=has_arabic(text), align=align, before=space_before, after=space_after, line=line)
+        # every paragraph in the report is based RTL (even centred English lines);
+        # individual Latin runs keep their own LTR direction inside the RTL paragraph
+        norm_par(p, bidi=True, align=align, before=space_before, after=space_after, line=line)
         if text:
             make_run(p, text, size=size, font=font, bold=bold, color=color, rtl=has_arabic(text))
         return p
@@ -1061,7 +1063,8 @@ def render_cover(doc):
     cover_par("تقرير المشروع النهائي", 13.5, GRAY, bold=True, space_after=12)
 
     cover_par("إعداد الطلاب", 12.5, "1E2430", bold=True, space_before=12, space_after=2)
-    cover_par("أسامة — محمد — علاء — ياسين — أمجد", 19, NAVY, bold=True, space_after=10)
+    cover_par("أسامة مازن الدوجي — محمد عمر ذي النون — علاء الدين خليل غباش", 14.5, NAVY, bold=True, space_after=1)
+    cover_par("محمد ياسين عامر رمضان — أمجد محمود فرج الزرعي", 14.5, NAVY, bold=True, space_after=10)
     cover_par("إشراف", 12.5, "1E2430", bold=True, space_before=6, space_after=2)
     cover_par("المهندسة رنيم قطيط", 16, TEAL, bold=True, space_after=12)
 
@@ -1080,12 +1083,7 @@ def render_toc(doc):
     norm_par(title, bidi=True, align=WD_ALIGN_PARAGRAPH.RIGHT, keep_next=True)
     p = doc.add_paragraph()
     norm_par(p, bidi=True, align=WD_ALIGN_PARAGRAPH.RIGHT, before=4, after=4, line=1.0)
-    add_field(p, 'TOC \\o "1-3" \\h \\z \\u', "سيتم تحديث جدول المحتويات تلقائياً بواسطة Word عند فتح التقرير (Ctrl+A ثم F9).", size=10)
-    # a small note under the TOC field
-    note = doc.add_paragraph()
-    note.style = doc.styles["Small Note"]
-    norm_par(note, bidi=True, align=WD_ALIGN_PARAGRAPH.RIGHT)
-    add_inline(note, "ملاحظة: أرقام الصفحات في جدول المحتويات تُحدَّث آلياً عبر Word عند بناء النسخة النهائية (DOCX/PDF)؛ الحقول المستخدمة هي `TOC \\o \"1-3\" \\h \\z \\u` وحقلا `PAGE` و`NUMPAGES` في التذييل.", size=8.8, color=GRAY)
+    add_field(p, 'TOC \\o "1-3" \\h \\z \\u', "جدول المحتويات", size=10)
 
 
 # ---------------------------------------------------------------------------
@@ -1262,26 +1260,16 @@ def render_table(doc, block):
             txt = val.strip()
             has_ar = has_arabic(resolve_refs(txt))
             al = aligns[ci] if ci < len(aligns) else "auto"
-            if ri == 0:
+            # All table cells are based RTL, like the rest of the Arabic report.
+            # Headers and explicitly centred columns are centred; every other
+            # cell (including Latin-only identifiers / paths) is right-aligned.
+            if ri == 0 or al == "center":
                 align = WD_ALIGN_PARAGRAPH.CENTER
-                bidi = has_ar
-            elif al == "center":
-                align = WD_ALIGN_PARAGRAPH.CENTER
-                bidi = has_ar
             else:
-                clean = re.sub(r"[`*]", "", resolve_refs(txt))
-                if has_ar:
-                    align = WD_ALIGN_PARAGRAPH.RIGHT
-                    bidi = True
-                elif len(clean) <= 22 and "\n" not in clean:
-                    align = WD_ALIGN_PARAGRAPH.CENTER
-                    bidi = False
-                else:
-                    align = WD_ALIGN_PARAGRAPH.LEFT
-                    bidi = False
-            norm_par(p, bidi=bidi, align=align, before=1, after=1, line=1.04)
+                align = WD_ALIGN_PARAGRAPH.RIGHT
+            norm_par(p, bidi=True, align=align, before=1, after=1, line=1.04)
             if ri == 0:
-                add_inline(p, txt, size=base_size, color="FFFFFF", bold=True, force_rtl=has_ar)
+                add_inline(p, txt, size=base_size, color="FFFFFF", bold=True, force_rtl=None)
             else:
                 add_inline(p, txt, size=base_size, color="1E2430", bold=False, force_rtl=None)
     # small spacer after table
@@ -1335,7 +1323,7 @@ def build():
     props = doc.core_properties
     props.title = "نظام إدارة بنك — System Management Bank — التقرير النهائي"
     props.subject = "وظيفة عملي قواعد المعطيات 2 — العام الدراسي 2026–2027"
-    props.author = "أسامة، محمد، علاء، ياسين، أمجد"
+    props.author = "أسامة مازن الدوجي، محمد عمر ذي النون، علاء الدين خليل غباش، محمد ياسين عامر رمضان، أمجد محمود فرج الزرعي"
     props.language = "ar-SY"
     props.comments = "تم توليد هذا التقرير بواسطة report/build_report.py"
 
