@@ -1,0 +1,109 @@
+============================================================================
+B6 - ACCOUNT demo: INSERT / UPDATE / DELETE with pretty JSON
+============================================================================
+Audit triggers:
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------
+TRG_AUDIT_ACCOUNT
+ACCOUNT                                                                                                                          ENABLED
+
+TRG_AUDIT_BRANCH
+BRANCH                                                                                                                           ENABLED
+
+TRG_AUDIT_CARD
+CARD                                                                                                                             ENABLED
+
+TRG_AUDIT_CUSTOMER
+CUSTOMER                                                                                                                         ENABLED
+
+TRG_AUDIT_CUSTOMER_ACCOUNT
+CUSTOMER_ACCOUNT                                                                                                                 ENABLED
+
+TRG_AUDIT_EMPLOYEE
+EMPLOYEE                                                                                                                         ENABLED
+
+TRG_AUDIT_EXTERNAL_CUSTOMER
+EXTERNAL_CUSTOMER                                                                                                                ENABLED
+
+TRG_AUDIT_LOAN
+LOAN                                                                                                                             ENABLED
+
+TRG_AUDIT_LOAN_PAYMENT
+LOAN_PAYMENT                                                                                                                     ENABLED
+
+TRG_AUDIT_TRANSACTION
+TRANSACTION                                                                                                                      ENABLED
+
+
+10 rows selected.
+
+Inserted demo account_id=1000
+Updated demo account_id=1000 balance +250
+Deleted demo account_id=1000
+
+PL/SQL procedure successfully completed.
+
+
+Pretty-printed ACCOUNT audit rows:
+
+  AUDIT_ID TABLE_NAME                     OPERATION_ OP_TIME                 DB_USER
+---------- ------------------------------ ---------- ----------------------- --------------------------------------------------------------------------------------------------------------------------------
+RECORD_ID
+----------------------------------------------------------------------------------------------------
+OLD_JSON
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NEW_JSON
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 ACCOUNT                        INSERT     2026-12-26 15:26:30.500 HOMEWORKU
+1000
+
+{
+  "ACCOUNT_ID" : 1000,
+  "ACCOUNT_NUMBER" : "901",
+  "ACCOUNT_TYPE" : "SAVINGS",
+  "BALANCE" : 1000,
+  "OPENING_DATE" : "2026-12-26",
+  "BRANCH_ID" : 1
+}
+
+         2 ACCOUNT                        UPDATE     2026-12-26 15:26:30.512 HOMEWORKU
+1000
+{
+  "ACCOUNT_ID" : 1000,
+  "ACCOUNT_NUMBER" : "901",
+  "ACCOUNT_TYPE" : "SAVINGS",
+  "BALANCE" : 1000,
+  "OPENING_DATE" : "2026-12-26",
+  "BRANCH_ID" : 1
+}
+{
+  "ACCOUNT_ID" : 1000,
+  "ACCOUNT_NUMBER" : "901",
+  "ACCOUNT_TYPE" : "SAVINGS",
+  "BALANCE" : 1250,
+  "OPENING_DATE" : "2026-12-26",
+  "BRANCH_ID" : 1
+}
+
+         3 ACCOUNT                        DELETE     2026-12-26 15:26:30.525 HOMEWORKU
+1000
+{
+  "ACCOUNT_ID" : 1000,
+  "ACCOUNT_NUMBER" : "901",
+  "ACCOUNT_TYPE" : "SAVINGS",
+  "BALANCE" : 1250,
+  "OPENING_DATE" : "2026-12-26",
+  "BRANCH_ID" : 1
+}
+
+
+
+3 rows selected.
+
+
+Commit complete.
+
+ACCOUNT demo committed (demo account deleted; audit rows kept).

@@ -1,0 +1,123 @@
+============================================================================
+B5 - V_CUSTOMER_LOAN_PAYMENTS + TRG_V_CLP_INS tests
+Part A left loan 3 outstanding 16000 and account 102 = 8000.
+============================================================================
+View definition:
+
+TEXT
+--------------------------------------------------------------------------------
+SELECT c.customer_id,
+       c.first_name              AS customer_first_name,
+       c.last_name               AS customer_last_name,
+       l.loan_id,
+       l.loan_amount,
+       l.approval_status,
+       p.payment_id,
+       p.account_id,
+       p.payment_date,
+       p.payment_amount,
+       p.remaining_balance,
+       p.payment_status,
+       p.late_fee,
+       p.account_cut_off_date
+FROM   customer c
+JOIN   loan l          ON l.customer_id = c.customer_id
+JOIN   loan_payment p  ON p.loan_id     = l.loan_id
+
+
+1 row selected.
+
+Trigger status:
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------
+TRIGGERING_EVENT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TRG_LOAN_PAYMENT_BI
+LOAN_PAYMENT                                                                                                                     ENABLED
+INSERT
+
+TRG_V_CLP_INS
+V_CUSTOMER_LOAN_PAYMENTS                                                                                                         ENABLED
+INSERT
+
+
+2 rows selected.
+
+
+Loan 5 has no payments, so the inner-join view shows no rows for it:
+
+LOAN5_VIEW_ROWS
+---------------
+              0
+
+1 row selected.
+
+
+B5 positive: insert 1000 through the view on loan 3 / customer 2 / account 102
+Account 102 BEFORE (expected 8000.00):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       102       8000
+
+1 row selected.
+
+
+1 row created.
+
+Account 102 AFTER first view insert (expected 7000.00, deducted once):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       102       7000
+
+1 row selected.
+
+
+PAYMENT_ID    LOAN_ID CUSTOMER_ID ACCOUNT_ID PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST
+---------- ---------- ----------- ---------- -------------- ----------------- ----------
+      1027          3           2        102           1000             15000 PARTIAL
+
+1 row selected.
+
+
+CUSTOMER_ID    LOAN_ID PAYMENT_ID PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST
+----------- ---------- ---------- -------------- ----------------- ----------
+          2          3       1027           1000             15000 PARTIAL
+
+1 row selected.
+
+
+B5 positive: second view insert 1000 on loan 3
+
+1 row created.
+
+Account 102 AFTER second view insert (expected 6000.00):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       102       6000
+
+1 row selected.
+
+
+PAYMENT_ID PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST
+---------- -------------- ----------------- ----------
+      1028           1000             14000 PARTIAL
+
+1 row selected.
+
+
+B5 negative cases
+view customer mismatch -> ORA-20021: Customer 1 does not own loan 3
+lp_count 17 -> 17 ; bal102=6000
+view account not owned -> ORA-20022: Customer 2 does not own account 101
+lp_count 17 -> 17 ; bal102=6000
+view overpayment -> ORA-20024: Payment amount 50000 exceeds outstanding 14000 for loan 3
+lp_count 17 -> 17 ; bal102=6000
+
+PL/SQL procedure successfully completed.
+

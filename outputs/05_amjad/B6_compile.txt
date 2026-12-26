@@ -1,0 +1,62 @@
+============================================================================
+Step 5 - Installing AUDIT_LOG and 10 audit triggers (B6)
+============================================================================
+Table AUDIT_LOG already exists.
+
+PL/SQL procedure successfully completed.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Audit triggers:
+
+TRIGGER_NAME                     TABLE_NAME             STATUS
+-------------------------------- ---------------------- ----------
+TRG_AUDIT_ACCOUNT                ACCOUNT                ENABLED
+TRG_AUDIT_BRANCH                 BRANCH                 ENABLED
+TRG_AUDIT_CARD                   CARD                   ENABLED
+TRG_AUDIT_CUSTOMER               CUSTOMER               ENABLED
+TRG_AUDIT_CUSTOMER_ACCOUNT       CUSTOMER_ACCOUNT       ENABLED
+TRG_AUDIT_EMPLOYEE               EMPLOYEE               ENABLED
+TRG_AUDIT_EXTERNAL_CUSTOMER      EXTERNAL_CUSTOMER      ENABLED
+TRG_AUDIT_LOAN                   LOAN                   ENABLED
+TRG_AUDIT_LOAN_PAYMENT           LOAN_PAYMENT           ENABLED
+TRG_AUDIT_TRANSACTION            TRANSACTION            ENABLED
+
+10 rows selected.
+
+
+USER_ERRORS (expected: no rows):
+
+no rows selected
+
+
+12_audit_log.sql finished.

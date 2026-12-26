@@ -1,0 +1,62 @@
+============================================================================
+B10 - EXPLAIN PLAN before any extra LOAN_PAYMENT index
+============================================================================
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3046691267
+
+-----------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name         | Rows  | Bytes | Cost (%CPU)| Time     |
+-----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT               |              |     4 |   256 |    11  (28)| 00:00:01 |
+|   1 |  SORT ORDER BY                 |              |     4 |   256 |    11  (28)| 00:00:01 |
+|*  2 |   HASH JOIN                    |              |     4 |   256 |    10  (20)| 00:00:01 |
+|   3 |    MERGE JOIN                  |              |     4 |   192 |     7  (29)| 00:00:01 |
+|   4 |     TABLE ACCESS BY INDEX ROWID| LOAN         |     5 |    50 |     2   (0)| 00:00:01 |
+|   5 |      INDEX FULL SCAN           | PK_LOAN      |     5 |       |     1   (0)| 00:00:01 |
+|*  6 |     SORT JOIN                  |              |     4 |   152 |     5  (40)| 00:00:01 |
+|   7 |      VIEW                      | VW_GBC_10    |     4 |   152 |     4  (25)| 00:00:01 |
+|   8 |       HASH GROUP BY            |              |     4 |    52 |     4  (25)| 00:00:01 |
+|*  9 |        TABLE ACCESS FULL       | LOAN_PAYMENT |     6 |    78 |     3   (0)| 00:00:01 |
+|  10 |    TABLE ACCESS FULL           | CUSTOMER     |     6 |    96 |     3   (0)| 00:00:01 |
+-----------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("C"."CUSTOMER_ID"="L"."CUSTOMER_ID")
+   6 - access("L"."LOAN_ID"="ITEM_1")
+       filter("L"."LOAN_ID"="ITEM_1")
+   9 - filter("LP"."LATE_FEE">0)
+
+Note
+-----
+   - this is an adaptive plan
+
+29 rows selected.
+
+
+Runtime statistics before the covering index:
+
+Session altered.
+
+
+CUSTOMER_ID FULL_NAME        LOAN_ID  LOAN_TOTAL OVERDUE_PAYMENTS_COUNT TOTAL_LATE_FEES LAST_OVERDUE_PAYMENT_DAT
+----------- ---------------- ------- ----------- ---------------------- --------------- ------------------------
+          2 Sara Haddad            3   20,000.00                      3          165.00 10-JUL-25
+          3 Omar Nasser            4    9,000.00                      2           50.00 20-NOV-25
+          1 Ahmed Khalil           1   12,000.00                      1           25.00 15-MAY-25
+
+3 rows selected.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+User has no SELECT privilege on V$SESSION
+
+1 row selected.
+

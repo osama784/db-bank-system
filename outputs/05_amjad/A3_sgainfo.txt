@@ -1,0 +1,24 @@
+============================================================================
+A3 - V$SGAINFO
+============================================================================
+
+NAME                                SIZE_MB
+-------------------------------- ----------
+Maximum SGA Size                    1529.02
+Buffer Cache Size                       912
+Shared Pool Size                        448
+Startup overhead in Shared Pool       213.7
+Java Pool Size                          128
+Shared IO Pool Size                      80
+Granule Size                             16
+Free SGA Memory Available                16
+Large Pool Size                          16
+Fixed SGA Size                          4.7
+Redo Buffers                           4.32
+In-Memory Area Size                       0
+Vector Memory Area Size                   0
+Streams Pool Size                         0
+Data Transfer Cache Size                  0
+
+15 rows selected.
+

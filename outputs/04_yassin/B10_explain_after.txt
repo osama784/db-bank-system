@@ -1,0 +1,103 @@
+============================================================================
+B10 - EXPLAIN PLAN after IX_LP_OVERDUE_COVER
+============================================================================
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2107132589
+
+------------------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name                | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT               |                     |     4 |   256 |     9  (34)| 00:00:01 |
+|   1 |  SORT ORDER BY                 |                     |     4 |   256 |     9  (34)| 00:00:01 |
+|*  2 |   HASH JOIN                    |                     |     4 |   256 |     8  (25)| 00:00:01 |
+|   3 |    MERGE JOIN                  |                     |     4 |   192 |     5  (40)| 00:00:01 |
+|   4 |     TABLE ACCESS BY INDEX ROWID| LOAN                |     5 |    50 |     2   (0)| 00:00:01 |
+|   5 |      INDEX FULL SCAN           | PK_LOAN             |     5 |       |     1   (0)| 00:00:01 |
+|*  6 |     SORT JOIN                  |                     |     4 |   152 |     3  (67)| 00:00:01 |
+|   7 |      VIEW                      | VW_GBC_10           |     4 |   152 |     2  (50)| 00:00:01 |
+|   8 |       HASH GROUP BY            |                     |     4 |    52 |     2  (50)| 00:00:01 |
+|*  9 |        INDEX RANGE SCAN        | IX_LP_OVERDUE_COVER |     6 |    78 |     1   (0)| 00:00:01 |
+|  10 |    TABLE ACCESS FULL           | CUSTOMER            |     6 |    96 |     3   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("C"."CUSTOMER_ID"="L"."CUSTOMER_ID")
+   6 - access("L"."LOAN_ID"="ITEM_1")
+       filter("L"."LOAN_ID"="ITEM_1")
+   9 - access("LP"."LATE_FEE">0 AND "LP"."LATE_FEE" IS NOT NULL)
+
+Note
+-----
+   - this is an adaptive plan
+
+29 rows selected.
+
+
+Hinted plan to demonstrate the covering access path if the optimizer
+still prefers a full scan on this 12-row table:
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2107132589
+
+------------------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name                | Rows  | Bytes | Cost (%CPU)| Time     |
+------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT               |                     |     4 |   256 |     9  (34)| 00:00:01 |
+|   1 |  SORT ORDER BY                 |                     |     4 |   256 |     9  (34)| 00:00:01 |
+|*  2 |   HASH JOIN                    |                     |     4 |   256 |     8  (25)| 00:00:01 |
+|   3 |    MERGE JOIN                  |                     |     4 |   192 |     5  (40)| 00:00:01 |
+|   4 |     TABLE ACCESS BY INDEX ROWID| LOAN                |     5 |    50 |     2   (0)| 00:00:01 |
+|   5 |      INDEX FULL SCAN           | PK_LOAN             |     5 |       |     1   (0)| 00:00:01 |
+|*  6 |     SORT JOIN                  |                     |     4 |   152 |     3  (67)| 00:00:01 |
+|   7 |      VIEW                      | VW_GBC_10           |     4 |   152 |     2  (50)| 00:00:01 |
+|   8 |       HASH GROUP BY            |                     |     4 |    52 |     2  (50)| 00:00:01 |
+|*  9 |        INDEX RANGE SCAN        | IX_LP_OVERDUE_COVER |     6 |    78 |     1   (0)| 00:00:01 |
+|  10 |    TABLE ACCESS FULL           | CUSTOMER            |     6 |    96 |     3   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("C"."CUSTOMER_ID"="L"."CUSTOMER_ID")
+   6 - access("L"."LOAN_ID"="ITEM_1")
+       filter("L"."LOAN_ID"="ITEM_1")
+   9 - access("LP"."LATE_FEE">0 AND "LP"."LATE_FEE" IS NOT NULL)
+
+Note
+-----
+   - this is an adaptive plan
+
+29 rows selected.
+
+
+Runtime statistics after the covering index:
+
+Session altered.
+
+
+CUSTOMER_ID FULL_NAME        LOAN_ID  LOAN_TOTAL OVERDUE_PAYMENTS_COUNT TOTAL_LATE_FEES LAST_OVERDUE_PAYMENT_DAT
+----------- ---------------- ------- ----------- ---------------------- --------------- ------------------------
+          2 Sara Haddad            3   20,000.00                      3          165.00 10-JUL-25
+          3 Omar Nasser            4    9,000.00                      2           50.00 20-NOV-25
+          1 Ahmed Khalil           1   12,000.00                      1           25.00 15-MAY-25
+
+3 rows selected.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+User has no SELECT privilege on V$SESSION
+
+1 row selected.
+

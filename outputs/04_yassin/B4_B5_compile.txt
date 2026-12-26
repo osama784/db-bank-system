@@ -1,0 +1,81 @@
+============================================================================
+Step 4 - Installing Yassin loan objects (B4, B5)
+============================================================================
+
+Trigger created.
+
+No errors.
+
+View created.
+
+
+View created.
+
+
+Trigger created.
+
+No errors.
+
+Installed objects:
+
+OBJECT_NAME                      OBJECT_TYPE      STATUS
+-------------------------------- ---------------- ----------
+TRG_LOAN_PAYMENT_BI              TRIGGER          VALID
+TRG_V_CLP_INS                    TRIGGER          VALID
+V_CUSTOMER_LOAN_PAYMENTS         VIEW             VALID
+
+3 rows selected.
+
+
+USER_ERRORS (expected: no rows):
+
+no rows selected
+
+
+View definition:
+
+TEXT
+--------------------------------------------------------------------------------
+SELECT c.customer_id,
+       c.first_name              AS customer_first_name,
+       c.last_name               AS customer_last_name,
+       l.loan_id,
+       l.loan_amount,
+       l.approval_status,
+       p.payment_id,
+       p.account_id,
+       p.payment_date,
+       p.payment_amount,
+       p.remaining_balance,
+       p.payment_status,
+       p.late_fee,
+       p.account_cut_off_date
+FROM   customer c
+JOIN   loan l          ON l.customer_id = c.customer_id
+JOIN   loan_payment p  ON p.loan_id     = l.loan_id
+
+
+1 row selected.
+
+
+Trigger status:
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       STATUS
+-------------------------------------------------------------------------------------------------------------------------------- ----------
+TRIGGERING_EVENT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TRG_LOAN_PAYMENT_BI
+LOAN_PAYMENT                                                                                                                     ENABLED
+INSERT
+
+TRG_V_CLP_INS
+V_CUSTOMER_LOAN_PAYMENTS                                                                                                         ENABLED
+INSERT
+
+
+2 rows selected.
+
+
+10_loans_plsql.sql finished.

@@ -1,0 +1,13 @@
+============================================================================
+B10 - Overdue loan risk report on clean seed
+Expected 3 rows: Loan 3 / 165.00, Loan 4 / 50.00, Loan 1 / 25.00
+============================================================================
+
+CUSTOMER_ID FULL_NAME        LOAN_ID  LOAN_TOTAL OVERDUE_PAYMENTS_COUNT TOTAL_LATE_FEES LAST_OVERDUE_PAYMENT_DAT
+----------- ---------------- ------- ----------- ---------------------- --------------- ------------------------
+          2 Sara Haddad            3   20,000.00                      3          165.00 10-JUL-25
+          3 Omar Nasser            4    9,000.00                      2           50.00 20-NOV-25
+          1 Ahmed Khalil           1   12,000.00                      1           25.00 15-MAY-25
+
+3 rows selected.
+

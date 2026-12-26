@@ -1,0 +1,112 @@
+============================================================================
+B4 - TRG_LOAN_PAYMENT_BI tests (rolled back at the end)
+============================================================================
+Seed snapshot:
+
+   LOAN_ID REMAINING_BALANCE
+---------- -----------------
+         1              8000
+         2              3000
+         3             16000
+         4              7000
+
+4 rows selected.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+
+2 rows selected.
+
+
+LP_COUNT_SEED
+-------------
+           12
+
+1 row selected.
+
+
+B4 positive: on-time partial payment 500 on loan 1
+
+1 row created.
+
+
+PAYMENT_ID    LOAN_ID PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST   LATE_FEE
+---------- ---------- -------------- ----------------- ---------- ----------
+      1016          1            500              7500 PARTIAL
+
+1 row selected.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24500
+
+1 row selected.
+
+
+B4 positive: late payment 300 on loan 1 with Late_Fee 15
+
+1 row created.
+
+
+PAYMENT_ID    LOAN_ID PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST   LATE_FEE
+---------- ---------- -------------- ----------------- ---------- ----------
+      1017          1            300              7200 OVERDUE            15
+
+1 row selected.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24200
+
+1 row selected.
+
+
+B4 negatives that need loan 1 still outstanding (remaining 7200):
+customer mismatch -> ORA-20021: Customer 2 does not own loan 1
+lp_count 14 -> 14 ; bal101=24200 bal102=8000
+account not owned -> ORA-20022: Customer 1 does not own account 102
+lp_count 14 -> 14 ; bal101=24200 bal102=8000
+
+PL/SQL procedure successfully completed.
+
+
+B4 positive: final payment 7200 on loan 1
+
+1 row created.
+
+
+PAYMENT_ID    LOAN_ID PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST   LATE_FEE
+---------- ---------- -------------- ----------------- ---------- ----------
+      1020          1           7200                 0 PAID
+
+1 row selected.
+
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      17000
+
+1 row selected.
+
+
+B4 remaining negative cases
+pending loan 5 -> ORA-20020: Loan is not approved: 5 (status=PENDING)
+lp_count 15 -> 15 ; bal101=17000 bal102=8000
+missing loan 999 -> ORA-20020: Loan not found: 999
+lp_count 15 -> 15 ; bal101=17000 bal102=8000
+insufficient funds -> ORA-20023: Insufficient balance on account 102 (balance=8000, amount=9000)
+lp_count 15 -> 15 ; bal101=17000 bal102=8000
+overpayment -> ORA-20024: Payment amount 20000 exceeds outstanding 16000 for loan 3
+lp_count 15 -> 15 ; bal101=17000 bal102=8000
+old payment date -> ORA-20025: Payment date 2024-01-01 is earlier than the latest payment date 2025-07-10 for loan 3
+lp_count 15 -> 15 ; bal101=17000 bal102=8000
+amount 0 -> ORA-20026: Invalid loan payment amount: 0
+lp_count 15 -> 15 ; bal101=17000 bal102=8000
+
+PL/SQL procedure successfully completed.
+

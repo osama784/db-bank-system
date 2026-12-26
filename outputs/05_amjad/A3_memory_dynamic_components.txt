@@ -1,0 +1,16 @@
+============================================================================
+A3 - V$MEMORY_DYNAMIC_COMPONENTS (currently allocated dynamic memory)
+============================================================================
+
+COMPONENT                        CURRENT_MB     MIN_MB     MAX_MB LAST_OPER_TYPE   LAST_OPER_TIME
+-------------------------------- ---------- ---------- ---------- ---------------- ------------------
+SGA Target                             1536       1536       1536 STATIC
+DEFAULT buffer cache                    832        832        832 INITIALIZING     26-DEC-26
+PGA Target                              512        512        512 STATIC
+shared pool                             448        448        448 STATIC
+java pool                               128        128        128 STATIC
+Shared IO Pool                           80         80         80 STATIC
+large pool                               16         16         16 STATIC
+
+7 rows selected.
+

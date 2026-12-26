@@ -1,0 +1,36 @@
+============================================================================
+B10 - Create covering index IX_LP_OVERDUE_COVER and gather statistics
+============================================================================
+
+Index created.
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COLUMN_POSITION DESC
+--------------- ----
+IX_LP_OVERDUE_COVER
+LATE_FEE
+              1 ASC
+
+IX_LP_OVERDUE_COVER
+LOAN_ID
+              2 ASC
+
+IX_LP_OVERDUE_COVER
+CUSTOMER_ID
+              3 ASC
+
+IX_LP_OVERDUE_COVER
+PAYMENT_DATE
+              4 ASC
+
+
+4 rows selected.
+
+
+PL/SQL procedure successfully completed.
+
+Statistics gathered for HOMEWORKU.LOAN_PAYMENT.

@@ -1,0 +1,33 @@
+============================================================================
+B9 - Create IX_LOAN_PAYMENT_CUST_DATE and gather statistics
+============================================================================
+Created index IX_LOAN_PAYMENT_CUST_DATE.
+
+PL/SQL procedure successfully completed.
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COLUMN_POSITION DESC
+--------------- ----
+IX_LOAN_PAYMENT_CUST_DATE
+CUSTOMER_ID
+              1 ASC
+
+IX_LOAN_PAYMENT_CUST_DATE
+SYS_NC00011$
+              2 DESC
+
+IX_LOAN_PAYMENT_CUST_DATE
+SYS_NC00012$
+              3 DESC
+
+
+3 rows selected.
+
+
+PL/SQL procedure successfully completed.
+
+Statistics gathered for HOMEWORKU.LOAN_PAYMENT.

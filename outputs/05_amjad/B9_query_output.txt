@@ -1,0 +1,28 @@
+============================================================================
+B9 - Daily query results for customer 1 (seed: 6 payments) and customer 2
+============================================================================
+Customer 1:
+
+PAYMENT_ID    LOAN_ID PAYMENT_DATE       PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST   LATE_FEE
+---------- ---------- ------------------ -------------- ----------------- ---------- ----------
+         6          2 01-AUG-25                    1500              3000 PARTIAL
+         5          2 01-JUL-25                    1500              4500 PARTIAL
+         4          1 15-MAY-25                    1000              8000 OVERDUE            25
+         3          1 15-APR-25                    1000              9000 PARTIAL
+         2          1 15-MAR-25                    1000             10000 PARTIAL
+         1          1 15-FEB-25                    1000             11000 PARTIAL
+
+6 rows selected.
+
+
+Customer 2:
+
+PAYMENT_ID    LOAN_ID PAYMENT_DATE       PAYMENT_AMOUNT REMAINING_BALANCE PAYMENT_ST   LATE_FEE
+---------- ---------- ------------------ -------------- ----------------- ---------- ----------
+        10          3 10-JUL-25                     600             16000 OVERDUE            40
+         9          3 10-JUN-25                    1400             16600 OVERDUE            75
+         8          3 10-MAY-25                    1000             18000 PARTIAL
+         7          3 10-APR-25                    1000             19000 OVERDUE            50
+
+4 rows selected.
+

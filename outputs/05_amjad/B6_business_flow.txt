@@ -1,0 +1,95 @@
+============================================================================
+B6 - Business-flow coverage: transfer 100 then loan payment via view
+============================================================================
+Balances before transfer:
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      25000
+       102       8000
+
+2 rows selected.
+
+Transfer 100 completed. Audit rows after id 3:
+
+PL/SQL procedure successfully completed.
+
+Balances after transfer 100 (not yet committed):
+
+ACCOUNT_ID    BALANCE
+---------- ----------
+       101      24900
+       102       8100
+
+2 rows selected.
+
+ACCOUNT + TRANSACTION audit rows from the transfer:
+
+  AUDIT_ID TABLE_NAME                     OPERATION_ RECORD_ID                                                                                            OLD_BALANCE NEW_BALANCE
+---------- ------------------------------ ---------- ---------------------------------------------------------------------------------------------------- ----------- -----------
+         4 ACCOUNT                        UPDATE     101                                                                                                        25000       24900
+         5 ACCOUNT                        UPDATE     102                                                                                                         8000        8100
+         6 TRANSACTION                    INSERT     1020
+
+3 rows selected.
+
+
+Loan payment 500 through the view on loan 3 / customer 2 / account 102:
+
+1 row created.
+
+Latest LOAN_PAYMENT + ACCOUNT audit rows after the view insert:
+
+  AUDIT_ID TABLE_NAME                     OPERATION_ RECORD_ID                                                                                            REMAINING_BALANCE
+---------- ------------------------------ ---------- ---------------------------------------------------------------------------------------------------- -----------------
+PAYMENT_STATUS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+OLD_BALANCE NEW_BALANCE
+----------- -----------
+         8 LOAN_PAYMENT                   INSERT     1032                                                                                                             15500
+PARTIAL
+
+
+         7 ACCOUNT                        UPDATE     102
+
+       8100        7600
+
+         5 ACCOUNT                        UPDATE     102
+
+       8000        8100
+
+         4 ACCOUNT                        UPDATE     101
+
+      25000       24900
+
+         3 ACCOUNT                        DELETE     1000
+
+       1250
+
+         2 ACCOUNT                        UPDATE     1000
+
+       1000        1250
+
+         1 ACCOUNT                        INSERT     1000
+
+                   1000
+
+
+7 rows selected.
+
+
+Rollback complete.
+
+Business-flow DML rolled back so B7 starts from seed balances.
+Rolled-back attempts leave no audit rows (transactional audit).
+
+Audit coverage so far (committed ACCOUNT demo only):
+
+TABLE_NAME                     OPERATION_  ROW_COUNT
+------------------------------ ---------- ----------
+ACCOUNT                        DELETE              1
+ACCOUNT                        INSERT              1
+ACCOUNT                        UPDATE              1
+
+3 rows selected.
+
